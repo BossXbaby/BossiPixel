@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BossXbaby · Music & Dev</title>
+  <meta name="description" content="Music- & Dev-Portfolio von BossXbaby: Tracks, Projekte und Code.">
+  <meta name="theme-color" content="#1d3fd6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a class="brand" href="#top" aria-label="Zum Seitenanfang">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>BossXbaby</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
+        <span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#musik">Musik</a></li>
+        <li><a href="#projekte">Projekte</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+      <a class="nav-cta" href="https://github.com/BossXbaby" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Music &amp; Dev Portfolio</p>
+      <h1 class="reveal">
+        Ich mache Musik.<br>
+        <em>Und den Code dazu.</em>
+      </h1>
+      <p class="lead reveal">
+        Beats, Sounddesign und Web-Projekte aus einer Hand. Hier findest du meine Tracks,
+        Dinge, die ich gebaut habe, und wie du mich erreichst.
+      </p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#musik">Tracks anhören</a>
+        <a class="btn btn-ghost" href="#projekte">Projekte ansehen</a>
+      </div>
+      <p class="hint reveal">Fahr mit der Maus über die Island unten ↓</p>
+    </section>
+
+    <!-- MUSIK -->
+    <section class="section" id="musik">
+      <div class="section-head reveal">
+        <p class="kicker">Musik</p>
+        <h2>Neue Tracks, <em>frisch aus dem Studio.</em></h2>
+        <p>Klick auf einen Track, um ihn in der Island zu starten. <span class="muted">(Beispiel-Tracks, ersetze sie durch deine eigenen.)</span></p>
+      </div>
+
+      <ul class="tracks" id="tracks">
+        <li class="track reveal" data-title="Midnight Compile" data-meta="Lo-Fi · 2:48" data-duration="168" data-hue="225">
+          <button class="track-play" aria-label="Midnight Compile abspielen"><span class="icon-play"></span></button>
+          <div class="track-art" aria-hidden="true"></div>
+          <div class="track-info"><strong>Midnight Compile</strong><span>Lo-Fi · 2:48</span></div>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </li>
+        <li class="track reveal" data-title="Merge Conflict" data-meta="Trap · 3:12" data-duration="192" data-hue="285">
+          <button class="track-play" aria-label="Merge Conflict abspielen"><span class="icon-play"></span></button>
+          <div class="track-art" aria-hidden="true"></div>
+          <div class="track-info"><strong>Merge Conflict</strong><span>Trap · 3:12</span></div>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </li>
+        <li class="track reveal" data-title="Pixel Rain" data-meta="Ambient · 4:05" data-duration="245" data-hue="190">
+          <button class="track-play" aria-label="Pixel Rain abspielen"><span class="icon-play"></span></button>
+          <div class="track-art" aria-hidden="true"></div>
+          <div class="track-info"><strong>Pixel Rain</strong><span>Ambient · 4:05</span></div>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </li>
+        <li class="track reveal" data-title="404 Feelings" data-meta="Hip-Hop · 2:31" data-duration="151" data-hue="330">
+          <button class="track-play" aria-label="404 Feelings abspielen"><span class="icon-play"></span></button>
+          <div class="track-art" aria-hidden="true"></div>
+          <div class="track-info"><strong>404 Feelings</strong><span>Hip-Hop · 2:31</span></div>
+          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PROJEKTE -->
+    <section class="section" id="projekte">
+      <div class="section-head reveal">
+        <p class="kicker">Projekte</p>
+        <h2>Gebaut, nicht nur <em>geplant.</em></h2>
+        <p>Eine Auswahl aus Code, Tools und Experimenten.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🌐</div>
+          <h3>meine-website</h3>
+          <p>Diese Seite: reines HTML, CSS und JavaScript, automatisch per GitHub Actions auf GitHub Pages deployt.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li><li>Actions</li></ul>
+          <a class="card-link" href="https://github.com/BossXbaby/meine-website" target="_blank" rel="noopener">Repository →</a>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🎛️</div>
+          <h3>Beat Sequencer</h3>
+          <p>Ein Step-Sequencer im Browser mit Web Audio API, Swing und Pattern-Export. <span class="muted">(Platzhalter)</span></p>
+          <ul class="tags"><li>Web Audio</li><li>TypeScript</li></ul>
+          <a class="card-link" href="https://github.com/BossXbaby" target="_blank" rel="noopener">Auf GitHub →</a>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🤖</div>
+          <h3>Release Bot</h3>
+          <p>Postet neue Tracks automatisch in Discord und auf Social Media. <span class="muted">(Platzhalter)</span></p>
+          <ul class="tags"><li>Node.js</li><li>Discord</li></ul>
+          <a class="card-link" href="https://github.com/BossXbaby" target="_blank" rel="noopener">Auf GitHub →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section class="section" id="stack">
+      <div class="section-head reveal">
+        <p class="kicker">Stack</p>
+        <h2>Womit ich <em>arbeite.</em></h2>
+      </div>
+      <div class="stack reveal">
+        <div class="stack-col">
+          <h3>Musik</h3>
+          <ul><li>FL Studio</li><li>Ableton Live</li><li>Serum</li><li>Mixing &amp; Mastering</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>Dev</h3>
+          <ul><li>JavaScript / TypeScript</li><li>HTML &amp; CSS</li><li>Node.js</li><li>Git &amp; GitHub Actions</li></ul>
+        </div>
+        <div class="stack-col">
+          <h3>Gerade dabei</h3>
+          <ul><li>Web Audio API</li><li>Creative Coding</li><li>Visuals für Live-Sets</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact" id="kontakt">
+      <div class="contact-card reveal">
+        <p class="kicker">Kontakt</p>
+        <h2>Lass uns etwas <em>zusammen bauen.</em></h2>
+        <p>Kollabo, Feature, Auftrag oder einfach Feedback: schreib mir.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/BossXbaby" target="_blank" rel="noopener">GitHub-Profil</a>
+          <a class="btn btn-ghost" href="#top">Nach oben</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> BossXbaby · Gebaut ohne Build-Tools.</p>
+  </footer>
+
+  <!-- Island: schwebende Leiste unten, öffnet sich beim Hover/Tippen -->
+  <div class="dock" aria-label="Player">
+    <div class="dock-left"><span class="brand-mark small" aria-hidden="true">B</span><span>BossXbaby</span></div>
+    <div class="island" id="island" tabindex="0" role="button" aria-expanded="false" aria-label="Player öffnen">
+      <div class="island-compact">
+        <div class="island-art" id="island-art-small"></div>
+        <div class="island-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="island-full">
+        <div class="island-art big" id="island-art"></div>
+        <div class="island-body">
+          <p class="island-label">Läuft gerade</p>
+          <p class="island-title" id="island-title">Midnight Compile</p>
+          <p class="island-meta" id="island-meta">Lo-Fi · 2:48</p>
+          <div class="progress"><div class="progress-fill" id="progress"></div></div>
+          <div class="island-controls">
+            <button id="prev" aria-label="Vorheriger Track">⏮</button>
+            <button id="toggle" class="play-btn" aria-label="Abspielen">▶</button>
+            <button id="next" aria-label="Nächster Track">⏭</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dock-right"><span id="clock">--:--</span></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
