@@ -2,6 +2,7 @@
   "use strict";
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover)").matches;
 
   /* ---------- Sternenhimmel ---------- */
   const canvas = document.getElementById("stars");
@@ -45,22 +46,17 @@
   });
 
   /* ---------- Mobile Navigation ---------- */
-  const toggle = document.querySelector(".nav-toggle");
-  const links = document.getElementById("nav-links");
+  const navToggle = document.querySelector(".nav-toggle");
+  const navLinks = document.getElementById("nav-links");
 
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    toggle.setAttribute("aria-label", open ? "Menü öffnen" : "Menü schließen");
-    links.classList.toggle("is-open", !open);
-  });
-
-  links.addEventListener("click", (e) => {
-    if (e.target.closest("a")) {
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Menü öffnen");
-      links.classList.remove("is-open");
-    }
+  function setNav(open) {
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    navLinks.classList.toggle("is-open", open);
+  }
+  navToggle.addEventListener("click", () => setNav(navToggle.getAttribute("aria-expanded") !== "true"));
+  navLinks.addEventListener("click", (e) => {
+    if (e.target.closest("a")) setNav(false);
   });
 
   /* ---------- Scroll-Reveal ---------- */
@@ -78,153 +74,119 @@
       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
     );
     revealEls.forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i % 4, 3) * 70}ms`;
+      el.style.transitionDelay = `${(i % 4) * 70}ms`;
       io.observe(el);
     });
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* ---------- Uhr im Dock ---------- */
-  const clock = document.getElementById("clock");
-  function tick() {
-    clock.textContent = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-  }
-  tick();
-  setInterval(tick, 15000);
-
-  /* ---------- Player + Island ---------- */
+  /* ---------- Insel-Demo ---------- */
   const island = document.getElementById("island");
-  const tracks = [...document.querySelectorAll(".track")];
-  const els = {
-    title: document.getElementById("island-title"),
-    meta: document.getElementById("island-meta"),
-    art: document.getElementById("island-art"),
-    artSmall: document.getElementById("island-art-small"),
-    progress: document.getElementById("progress"),
-    toggle: document.getElementById("toggle"),
-    prev: document.getElementById("prev"),
-    next: document.getElementById("next"),
-  };
+  const hint = document.getElementById("screen-hint");
+  const tabs = [...island.querySelectorAll('[role="tab"]')];
+  const panels = [...island.querySelectorAll(".panel")];
+  let closeTimer;
 
-  tracks.forEach((t) => t.style.setProperty("--hue", t.dataset.hue));
+  if (!canHover) hint.textContent = "Tippe auf die Insel ↑";
 
-  const state = { index: 0, playing: false, elapsed: 0, last: 0 };
-
-  function loadTrack(i) {
-    state.index = (i + tracks.length) % tracks.length;
-    state.elapsed = 0;
-    const t = tracks[state.index];
-    els.title.textContent = t.dataset.title;
-    els.meta.textContent = t.dataset.meta;
-    els.art.style.setProperty("--hue", t.dataset.hue);
-    els.artSmall.style.setProperty("--hue", t.dataset.hue);
-    render();
-  }
-
-  function render() {
-    tracks.forEach((t, i) => {
-      const active = i === state.index;
-      t.classList.toggle("is-active", active && (state.playing || state.elapsed > 0));
-      t.classList.toggle("is-playing", active && state.playing);
-      const btn = t.querySelector(".track-play");
-      btn.setAttribute("aria-label", `${t.dataset.title} ${active && state.playing ? "pausieren" : "abspielen"}`);
-    });
-    island.classList.toggle("is-playing", state.playing);
-    els.toggle.textContent = state.playing ? "❚❚" : "▶";
-    els.toggle.setAttribute("aria-label", state.playing ? "Pausieren" : "Abspielen");
-    const dur = Number(tracks[state.index].dataset.duration);
-    els.progress.style.width = `${Math.min(100, (state.elapsed / dur) * 100)}%`;
-  }
-
-  function play() {
-    state.playing = true;
-    state.last = performance.now();
-    render();
-    requestAnimationFrame(step);
-  }
-
-  function pause() {
-    state.playing = false;
-    render();
-  }
-
-  function step(now) {
-    if (!state.playing) return;
-    state.elapsed += (now - state.last) / 1000;
-    state.last = now;
-    const dur = Number(tracks[state.index].dataset.duration);
-    if (state.elapsed >= dur) {
-      loadTrack(state.index + 1);
-    }
-    render();
-    requestAnimationFrame(step);
-  }
-
-  tracks.forEach((t, i) => {
-    t.addEventListener("click", () => {
-      if (i === state.index && state.playing) {
-        pause();
-        return;
-      }
-      if (i !== state.index) loadTrack(i);
-      play();
-      openIsland(true);
-      clearTimeout(autoClose);
-      autoClose = setTimeout(() => openIsland(false), 2600);
-    });
-  });
-
-  els.toggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    state.playing ? pause() : play();
-  });
-  els.prev.addEventListener("click", (e) => {
-    e.stopPropagation();
-    loadTrack(state.index - 1);
-    if (state.playing) play();
-  });
-  els.next.addEventListener("click", (e) => {
-    e.stopPropagation();
-    loadTrack(state.index + 1);
-    if (state.playing) play();
-  });
-
-  // Island öffnen: Hover am Desktop, Tippen auf Touch, Enter/Leertaste per Tastatur
-  let autoClose;
-  function openIsland(open) {
+  function setOpen(open) {
     island.classList.toggle("is-open", open);
     island.setAttribute("aria-expanded", String(open));
-    island.setAttribute("aria-label", open ? "Player" : "Player öffnen");
+    island.setAttribute("aria-label", open ? "Insel" : "Insel öffnen");
+    hint.style.opacity = open ? "0" : "1";
   }
 
-  const canHover = window.matchMedia("(hover: hover)").matches;
-  const hint = document.querySelector(".hint");
-  if (hint && !canHover) hint.textContent = "Tippe auf die Island unten ↓";
   if (canHover) {
     island.addEventListener("mouseenter", () => {
-      clearTimeout(autoClose);
-      openIsland(true);
+      clearTimeout(closeTimer);
+      setOpen(true);
     });
-    island.addEventListener("mouseleave", () => openIsland(false));
+    // Zuklapp-Verzögerung wie in der App
+    island.addEventListener("mouseleave", () => {
+      closeTimer = setTimeout(() => setOpen(false), 400);
+    });
   }
 
   island.addEventListener("click", () => {
-    if (!island.classList.contains("is-open")) openIsland(true);
+    if (!island.classList.contains("is-open")) setOpen(true);
   });
   island.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target === island) {
       e.preventDefault();
-      openIsland(!island.classList.contains("is-open"));
+      setOpen(!island.classList.contains("is-open"));
     }
-    if (e.key === "Escape") openIsland(false);
+    if (e.key === "Escape") {
+      setOpen(false);
+      island.focus();
+    }
   });
   document.addEventListener("click", (e) => {
-    if (!island.contains(e.target) && !e.target.closest(".track")) openIsland(false);
+    if (!island.contains(e.target)) setOpen(false);
   });
 
-  loadTrack(0);
+  function selectTab(tab) {
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+    panels.forEach((p) => p.classList.toggle("is-active", p.dataset.panel === tab.dataset.tab));
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", (e) => {
+      e.stopPropagation();
+      selectTab(tab);
+    });
+    tab.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const next = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        selectTab(next);
+        next.focus();
+      }
+    });
+  });
 
-  /* ---------- Jahr im Footer ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  // Musik: Play/Pause und laufender Fortschritt
+  const playBtn = document.getElementById("play");
+  const progress = document.getElementById("progress");
+  let playing = true;
+  let pos = 0.3;
+  let last = performance.now();
+
+  playBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    playing = !playing;
+    playBtn.textContent = playing ? "❚❚" : "▶";
+    playBtn.setAttribute("aria-label", playing ? "Pause" : "Abspielen");
+    island.classList.toggle("is-paused", !playing);
+    last = performance.now();
+  });
+
+  function tickProgress(now) {
+    if (playing) {
+      pos = (pos + (now - last) / 1000 / 200) % 1; // ~3:20 Songlänge
+      progress.style.width = `${pos * 100}%`;
+    }
+    last = now;
+    requestAnimationFrame(tickProgress);
+  }
+  if (!reduceMotion) requestAnimationFrame(tickProgress);
+
+  // System: Mikro-Mute
+  const muteBtn = document.getElementById("mute-btn");
+  muteBtn.setAttribute("aria-pressed", "false");
+  muteBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const muted = muteBtn.getAttribute("aria-pressed") !== "true";
+    muteBtn.setAttribute("aria-pressed", String(muted));
+    muteBtn.textContent = muted ? "🎙 Mikro ist stumm" : "🎙 Mikro stumm (alle Apps)";
+    island.classList.toggle("is-muted", muted);
+  });
+
+  // Rec: Aufnahme an/aus
+  const recBtn = document.getElementById("rec-btn");
+  recBtn.setAttribute("aria-pressed", "false");
+  recBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const rec = recBtn.getAttribute("aria-pressed") !== "true";
+    recBtn.setAttribute("aria-pressed", String(rec));
+    recBtn.innerHTML = `<span class="rec-dot"></span> ${rec ? "Aufnahme stoppen" : "Aufnahme starten"}`;
+  });
 })();

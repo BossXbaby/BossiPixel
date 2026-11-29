@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BossXbaby · Music & Dev</title>
-  <meta name="description" content="Music- & Dev-Portfolio von BossXbaby: Tracks, Projekte und Code.">
+  <title>BossiPixel · Dynamic Island für Windows</title>
+  <meta name="description" content="BossiPixel ist eine schwebende Leiste oben in der Mitte deines Bildschirms, die beim Drüberfahren aufklappt: Musik, Spotify, Clipboard, Erinnerungen, Ablage, System, Aufnahme und mehr. Für Windows 10 und 11.">
   <meta name="theme-color" content="#1d3fd6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,176 +16,352 @@
 
   <header class="nav-wrap">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="brand" href="#top" aria-label="Zum Seitenanfang">
+      <a class="brand" href="#top" aria-label="BossiPixel, zum Seitenanfang">
         <span class="brand-mark" aria-hidden="true">B</span>
-        <span>BossXbaby</span>
+        <span>BossiPixel</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
         <span></span><span></span>
       </button>
       <ul class="nav-links" id="nav-links">
-        <li><a href="#musik">Musik</a></li>
-        <li><a href="#projekte">Projekte</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#funktionen">Funktionen</a></li>
+        <li><a href="#ausgaben">Ausgaben</a></li>
+        <li><a href="#privat">Privatsphäre</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a class="nav-cta" href="https://github.com/BossXbaby" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="#download">Download</a>
     </nav>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Music &amp; Dev Portfolio</p>
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.3.0</p>
       <h1 class="reveal">
-        Ich mache Musik.<br>
-        <em>Und den Code dazu.</em>
+        Deine obere Kante.<br>
+        <em>Jetzt kann sie alles.</em>
       </h1>
       <p class="lead reveal">
-        Beats, Sounddesign und Web-Projekte aus einer Hand. Hier findest du meine Tracks,
-        Dinge, die ich gebaut habe, und wie du mich erreichst.
+        BossiPixel ist eine „Dynamic Island“ für Windows: eine schwebende Leiste oben in der Mitte
+        deines Bildschirms, die beim Drüberfahren aufklappt. Musik, Spotify, Clipboard, Erinnerungen,
+        Dateiablage, Systemwerte und Aufnahme an einem Ort.
       </p>
       <div class="hero-actions reveal">
-        <a class="btn btn-primary" href="#musik">Tracks anhören</a>
-        <a class="btn btn-ghost" href="#projekte">Projekte ansehen</a>
+        <a class="btn btn-primary" href="#download">Download</a>
+        <a class="btn btn-ghost" href="#demo">Insel ausprobieren</a>
       </div>
-      <p class="hint reveal">Fahr mit der Maus über die Island unten ↓</p>
     </section>
 
-    <!-- MUSIK -->
-    <section class="section" id="musik">
-      <div class="section-head reveal">
-        <p class="kicker">Musik</p>
-        <h2>Neue Tracks, <em>frisch aus dem Studio.</em></h2>
-        <p>Klick auf einen Track, um ihn in der Island zu starten. <span class="muted">(Beispiel-Tracks, ersetze sie durch deine eigenen.)</span></p>
-      </div>
+    <!-- DEMO -->
+    <section class="section demo-section" id="demo">
+      <div class="screen reveal" aria-label="Interaktive Vorschau der BossiPixel-Insel">
+        <div class="screen-wall" aria-hidden="true"></div>
 
-      <ul class="tracks" id="tracks">
-        <li class="track reveal" data-title="Midnight Compile" data-meta="Lo-Fi · 2:48" data-duration="168" data-hue="225">
-          <button class="track-play" aria-label="Midnight Compile abspielen"><span class="icon-play"></span></button>
-          <div class="track-art" aria-hidden="true"></div>
-          <div class="track-info"><strong>Midnight Compile</strong><span>Lo-Fi · 2:48</span></div>
-          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </li>
-        <li class="track reveal" data-title="Merge Conflict" data-meta="Trap · 3:12" data-duration="192" data-hue="285">
-          <button class="track-play" aria-label="Merge Conflict abspielen"><span class="icon-play"></span></button>
-          <div class="track-art" aria-hidden="true"></div>
-          <div class="track-info"><strong>Merge Conflict</strong><span>Trap · 3:12</span></div>
-          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </li>
-        <li class="track reveal" data-title="Pixel Rain" data-meta="Ambient · 4:05" data-duration="245" data-hue="190">
-          <button class="track-play" aria-label="Pixel Rain abspielen"><span class="icon-play"></span></button>
-          <div class="track-art" aria-hidden="true"></div>
-          <div class="track-info"><strong>Pixel Rain</strong><span>Ambient · 4:05</span></div>
-          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </li>
-        <li class="track reveal" data-title="404 Feelings" data-meta="Hip-Hop · 2:31" data-duration="151" data-hue="330">
-          <button class="track-play" aria-label="404 Feelings abspielen"><span class="icon-play"></span></button>
-          <div class="track-art" aria-hidden="true"></div>
-          <div class="track-info"><strong>404 Feelings</strong><span>Hip-Hop · 2:31</span></div>
-          <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </li>
-      </ul>
+        <div class="island" id="island" tabindex="0" role="button" aria-expanded="false" aria-label="Insel öffnen">
+          <div class="island-compact">
+            <div class="cover" aria-hidden="true"></div>
+            <span class="compact-title" id="compact-title">Midnight Drive</span>
+            <span class="mic-dot" id="mic-dot" aria-hidden="true"></span>
+            <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="island-full">
+            <div class="tabs" role="tablist" aria-label="Tabs der Insel">
+              <button role="tab" aria-selected="true" data-tab="musik" title="Musik">♪</button>
+              <button role="tab" aria-selected="false" data-tab="clipboard" title="Clipboard">⧉</button>
+              <button role="tab" aria-selected="false" data-tab="erinnern" title="Erinnern">🔔</button>
+              <button role="tab" aria-selected="false" data-tab="ablage" title="Ablage">📦</button>
+              <button role="tab" aria-selected="false" data-tab="system" title="System">🖥</button>
+              <button role="tab" aria-selected="false" data-tab="rec" title="Rec">⏺</button>
+            </div>
+
+            <div class="panel is-active" data-panel="musik" role="tabpanel">
+              <div class="music">
+                <div class="cover big" aria-hidden="true"></div>
+                <div class="music-body">
+                  <p class="p-title">Midnight Drive</p>
+                  <p class="p-sub">Beispiel-Interpret · Spotify</p>
+                  <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+                  <div class="controls">
+                    <button aria-label="Zurück">⏮</button>
+                    <button class="play" id="play" aria-label="Pause">❚❚</button>
+                    <button aria-label="Weiter">⏭</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" data-panel="clipboard" role="tabpanel">
+              <p class="p-label">Clipboard-Verlauf</p>
+              <ul class="list">
+                <li><span class="chip">Text</span> Meeting um 15 Uhr verschoben</li>
+                <li><span class="chip">Link</span> example.com/rechnung</li>
+                <li><span class="chip">Datei</span> Präsentation.pptx <span class="pin">📌</span></li>
+              </ul>
+            </div>
+
+            <div class="panel" data-panel="erinnern" role="tabpanel">
+              <p class="p-label">Erinnerungen</p>
+              <ul class="list">
+                <li>Pause machen <span class="muted">· in 10 Min</span></li>
+                <li>Wasser trinken <span class="muted">· täglich</span></li>
+                <li>Backup prüfen <span class="muted">· wöchentlich</span></li>
+              </ul>
+            </div>
+
+            <div class="panel" data-panel="ablage" role="tabpanel">
+              <p class="p-label">Ablage</p>
+              <ul class="list">
+                <li>📄 Vertrag.pdf</li>
+                <li>🖼 Screenshot.png</li>
+              </ul>
+              <p class="p-hint">Herausziehen kopiert, nie verschoben. Oder ans Handy per QR-Code.</p>
+            </div>
+
+            <div class="panel" data-panel="system" role="tabpanel">
+              <p class="p-label">System</p>
+              <div class="stats">
+                <div><span>CPU</span><div class="meter"><i style="width:34%"></i></div></div>
+                <div><span>RAM</span><div class="meter"><i style="width:61%"></i></div></div>
+                <div><span>Akku</span><div class="meter"><i style="width:82%"></i></div></div>
+              </div>
+              <button class="mute-btn" id="mute-btn">🎙 Mikro stumm (alle Apps)</button>
+            </div>
+
+            <div class="panel" data-panel="rec" role="tabpanel">
+              <p class="p-label">Systemton aufnehmen</p>
+              <p class="p-hint">Alles, was aus den Lautsprechern kommt, ohne Mikrofon, als WAV nach <code>Musik\BossiPixel</code>.</p>
+              <button class="rec-btn" id="rec-btn"><span class="rec-dot"></span> Aufnahme starten</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="screen-hint" id="screen-hint">Fahr mit der Maus über die Insel ↑</p>
+      </div>
     </section>
 
-    <!-- PROJEKTE -->
-    <section class="section" id="projekte">
+    <!-- FUNKTIONEN -->
+    <section class="section" id="funktionen">
       <div class="section-head reveal">
-        <p class="kicker">Projekte</p>
-        <h2>Gebaut, nicht nur <em>geplant.</em></h2>
-        <p>Eine Auswahl aus Code, Tools und Experimenten.</p>
+        <p class="kicker">Funktionen</p>
+        <h2>Alles in einer Insel, <em>einen Hover entfernt.</em></h2>
+        <p>Zugeklappt zeigt sie Cover und Titel des laufenden Songs. Aufgeklappt hat jeder Tab seine eigene Aufgabe.</p>
       </div>
 
       <div class="grid">
         <article class="card reveal">
-          <div class="card-icon" aria-hidden="true">🌐</div>
-          <h3>meine-website</h3>
-          <p>Diese Seite: reines HTML, CSS und JavaScript, automatisch per GitHub Actions auf GitHub Pages deployt.</p>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JS</li><li>Actions</li></ul>
-          <a class="card-link" href="https://github.com/BossXbaby/meine-website" target="_blank" rel="noopener">Repository →</a>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon" aria-hidden="true">🎛️</div>
-          <h3>Beat Sequencer</h3>
-          <p>Ein Step-Sequencer im Browser mit Web Audio API, Swing und Pattern-Export. <span class="muted">(Platzhalter)</span></p>
-          <ul class="tags"><li>Web Audio</li><li>TypeScript</li></ul>
-          <a class="card-link" href="https://github.com/BossXbaby" target="_blank" rel="noopener">Auf GitHub →</a>
-        </article>
-        <article class="card reveal">
-          <div class="card-icon" aria-hidden="true">🤖</div>
-          <h3>Release Bot</h3>
-          <p>Postet neue Tracks automatisch in Discord und auf Social Media. <span class="muted">(Platzhalter)</span></p>
-          <ul class="tags"><li>Node.js</li><li>Discord</li></ul>
-          <a class="card-link" href="https://github.com/BossXbaby" target="_blank" rel="noopener">Auf GitHub →</a>
-        </article>
-      </div>
-    </section>
-
-    <!-- STACK -->
-    <section class="section" id="stack">
-      <div class="section-head reveal">
-        <p class="kicker">Stack</p>
-        <h2>Womit ich <em>arbeite.</em></h2>
-      </div>
-      <div class="stack reveal">
-        <div class="stack-col">
+          <div class="card-icon" aria-hidden="true">♪</div>
           <h3>Musik</h3>
-          <ul><li>FL Studio</li><li>Ableton Live</li><li>Serum</li><li>Mixing &amp; Mastering</li></ul>
+          <p>Cover, Titel, Interpret, Zurück, Play/Pause, Weiter. Spulen per Klick in drei Stilen: Linie, Wellenform, Sinus. Eigene Lautstärke nur für die Musik-App, optional mit mitlaufenden Songtexten.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🎧</div>
+          <h3>Spotify</h3>
+          <p>Steuert die Spotify-App direkt, ohne Anmeldung: Titel, Cover, Play/Pause, Vor/Zurück, Spulen, Zufall. In der Beta zusätzlich Playlists, Suche und Warteschlange.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">⧉</div>
+          <h3>Clipboard</h3>
+          <p>Die letzten 50 Einträge, getrennt nach Text, Links, Bildern und Dateien. Doppelklick kopiert erneut, Anpinnen hält Einträge über einen Neustart. Passwortmanager-Inhalte werden nicht gespeichert.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🔔</div>
+          <h3>Erinnern</h3>
+          <p>In X Minuten, einmalig, täglich oder wöchentlich. Erledigt, 10 Minuten Snooze oder löschen. Ist eine fällig, klappt die Insel auf, auf Wunsch mit Ton.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">📦</div>
+          <h3>Ablage</h3>
+          <p>Dateien auf die Insel ziehen und parken. Wieder herausziehen, in einen Ordner kopieren oder per QR-Code ans Handy schicken, 10 Minuten lang im selben WLAN.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🖥</div>
+          <h3>System</h3>
+          <p>Uhr und Datum, Akku, CPU und RAM, Systemlautstärke, WLAN und Bluetooth an/aus. Dazu der Mikro-Mute für alle Apps und Abkürzungen zu Nachtlicht und Energie.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">⏺</div>
+          <h3>Rec</h3>
+          <p>Nimmt den Systemton auf, also alles aus den Lautsprechern, ohne Mikrofon. Als WAV in <code>Musik\BossiPixel</code>, mit Liste zum Abspielen und „Im Explorer zeigen“.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">⋯</div>
+          <h3>Mehr</h3>
+          <p>Web-Drawer für YouTube, Twitch oder einen Link, Desktop-Widgets, Helligkeit externer Monitore (DDC/CI), Energieplan und der AI-Agent-Monitor.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MUTE -->
+    <section class="section">
+      <div class="feature-split reveal">
+        <div>
+          <p class="kicker">Systemweiter Mikro-Mute</p>
+          <h2>Eine Taste. <em>Jedes Mikro.</em></h2>
+          <p><kbd>Strg</kbd> + <kbd>Alt</kbd> + <kbd>M</kbd> schaltet alle Mikrofone in Windows stumm, also für Discord, Teams, den Browser und jede andere App. Neu eingesteckte Headsets und Webcams werden automatisch mit stummgeschaltet.</p>
+          <ul class="checks">
+            <li>Kürzel unter ⚙ frei änderbar</li>
+            <li>Rückmeldung in der Insel, per Ton und mit rotem Symbol</li>
+            <li>Beim Beenden hebt BossiPixel einen selbst gesetzten Mute wieder auf</li>
+          </ul>
         </div>
-        <div class="stack-col">
-          <h3>Dev</h3>
-          <ul><li>JavaScript / TypeScript</li><li>HTML &amp; CSS</li><li>Node.js</li><li>Git &amp; GitHub Actions</li></ul>
-        </div>
-        <div class="stack-col">
-          <h3>Gerade dabei</h3>
-          <ul><li>Web Audio API</li><li>Creative Coding</li><li>Visuals für Live-Sets</li></ul>
+        <div class="mute-visual" aria-hidden="true">
+          <div class="mini-island"><span class="mic-icon">🎙</span><span>Mikrofon stumm</span></div>
         </div>
       </div>
     </section>
 
-    <!-- KONTAKT -->
-    <section class="section contact" id="kontakt">
-      <div class="contact-card reveal">
-        <p class="kicker">Kontakt</p>
-        <h2>Lass uns etwas <em>zusammen bauen.</em></h2>
-        <p>Kollabo, Feature, Auftrag oder einfach Feedback: schreib mir.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/BossXbaby" target="_blank" rel="noopener">GitHub-Profil</a>
-          <a class="btn btn-ghost" href="#top">Nach oben</a>
+    <!-- WIDGETS + AGENTS -->
+    <section class="section">
+      <div class="grid two">
+        <article class="card tall reveal">
+          <p class="kicker">Desktop-Widgets</p>
+          <h3 class="h3-big">Kleine Helfer, <em>frei platziert.</em></h3>
+          <ul class="pills">
+            <li>Uhr</li><li>Weltuhr</li><li>Wetter</li><li>To-do</li><li>Foto</li><li>Akku</li><li>Timer</li><li>PC-Stats</li>
+          </ul>
+          <p>Ziehen zum Verschieben, Rechtsklick zum Schließen. Sie übernehmen Theme, Deckkraft und Rand der Insel. Von jedem Widget höchstens zwei gleichzeitig.</p>
+        </article>
+        <article class="card tall reveal">
+          <p class="kicker">AI-Agent-Monitor</p>
+          <h3 class="h3-big">Sieh, wann dein Agent <em>dich braucht.</em></h3>
+          <pre class="code"><code>echo waiting for approval&gt; "%LOCALAPPDATA%\BossiPixel\agents\claude.txt"</code></pre>
+          <p>Eine Textdatei pro Agent, die erste Zeile ist der Status. Beginnt sie mit <code>waiting</code>, klappt die Insel auf. Agents melden sich nicht von selbst; das richtest du per Hook oder Skript ein.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUSGABEN -->
+    <section class="section" id="ausgaben">
+      <div class="section-head reveal">
+        <p class="kicker">Zwei Ausgaben, ein Installer</p>
+        <h2>Standard oder <em>Beta.</em></h2>
+        <p>Das Setup fragt, welche Ausgabe installiert wird. Beide haben alle Funktionen, sie unterscheiden sich nur im Spotify-Tab. Wechseln: Setup erneut starten.</p>
+      </div>
+
+      <div class="editions reveal">
+        <article class="edition recommended">
+          <p class="badge">Empfohlen</p>
+          <h3>Standard</h3>
+          <dl>
+            <dt>Spotify-Tab</dt><dd>Titel, Interpret, Cover, Play/Pause, Vor/Zurück, Spulen, Zufall, „Spotify öffnen“</dd>
+            <dt>Einrichtung</dt><dd>keine</dd>
+            <dt>Spotify Premium</dt><dd>nicht nötig</dd>
+            <dt>Wer kann es nutzen</dt><dd>jeder</dd>
+          </dl>
+        </article>
+        <article class="edition">
+          <p class="badge ghost">Für Tüftler</p>
+          <h3>Beta</h3>
+          <dl>
+            <dt>Spotify-Tab</dt><dd>zusätzlich Playlists, Suche, Warteschlange (einreihen, umsortieren, entfernen), Wiederholen</dd>
+            <dt>Einrichtung</dt><dd>eigener Spotify-Entwicklerzugang, Schritt für Schritt im Setup erklärt</dd>
+            <dt>Spotify Premium</dt><dd>nötig</dd>
+            <dt>Wer kann es nutzen</dt><dd>du und wenige freigeschaltete Konten (Vorgabe von Spotify)</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRIVAT -->
+    <section class="section" id="privat">
+      <div class="privacy reveal">
+        <div>
+          <p class="kicker">Privatsphäre</p>
+          <h2>Deine Daten <em>bleiben auf deinem PC.</em></h2>
+          <p>Alles liegt lokal in <code>%LOCALAPPDATA%\BossiPixel</code>. Die Insel taucht nicht in Alt+Tab oder der Taskleiste auf, stiehlt keinen Fokus und bleibt über anderen Fenstern.</p>
         </div>
+        <ul class="checks">
+          <li>Passwortmanager-Inhalte landen nicht im Clipboard-Verlauf</li>
+          <li>Das Spotify-Token wird verschlüsselt gespeichert</li>
+          <li>Songtexte kommen nur, wenn du sie einschaltest (von lrclib.net)</li>
+          <li>Fokus-Modus: keine Pop-ups und keine Töne</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- EINSTELLUNGEN -->
+    <section class="section">
+      <div class="section-head reveal">
+        <p class="kicker">Einstellungen</p>
+        <h2>So, wie du sie <em>haben willst.</em></h2>
+      </div>
+      <div class="themes reveal" role="list">
+        <div class="theme" role="listitem"><span class="swatch black"></span>Black</div>
+        <div class="theme" role="listitem"><span class="swatch graphite"></span>Graphite</div>
+        <div class="theme" role="listitem"><span class="swatch lavender"></span>Lavender</div>
+        <div class="theme" role="listitem"><span class="swatch sage"></span>Sage</div>
+      </div>
+      <ul class="pills settings reveal">
+        <li>Deckkraft 20–100 %</li>
+        <li>Zuklapp-Verzögerung 100–1500 ms</li>
+        <li>Glänzender Rand</li>
+        <li>Live-Blur</li>
+        <li>Song-Leiste: Linie, Wellenform, Sinus</li>
+        <li>Mit Windows starten</li>
+        <li>Ton bei Erinnerungen</li>
+        <li>Mausrad = Musik-Lautstärke</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="section-head reveal">
+        <p class="kicker">FAQ</p>
+        <h2>Gut zu <em>wissen.</em></h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Auf welchen PCs läuft BossiPixel?</summary>
+          <p>Windows 10 ab Version 2004 und Windows 11, auf x64 oder ARM64. Die Insel erscheint auf dem Hauptmonitor.</p>
+        </details>
+        <details>
+          <summary>Welche Musik erkennt die Insel?</summary>
+          <p>Spotify und SoundCloud im Browser, erkannt über den Tab-Titel. Videoplayer, YouTube und andere Apps werden ignoriert. Songtexte gibt es nicht für jeden Titel.</p>
+        </details>
+        <details>
+          <summary>Brauche ich Spotify Premium?</summary>
+          <p>Für die Standard-Ausgabe nicht. Nur die Beta mit Playlists, Suche und Warteschlange braucht Premium und einen eigenen Spotify-Entwicklerzugang.</p>
+        </details>
+        <details>
+          <summary>Stört die Insel in Spielen?</summary>
+          <p>Über exklusivem Vollbild liegt kein normales Overlay. Borderless-Fullscreen ist noch zu testen.</p>
+        </details>
+        <details>
+          <summary>Ist „Ans Handy“ sicher?</summary>
+          <p>Die Übertragung läuft unverschlüsselt per HTTP im selben WLAN und ist 10 Minuten aktiv. Nutze sie nur in Netzen, denen du vertraust.</p>
+        </details>
+        <details>
+          <summary>Warum fehlt die Insel in Screenshots?</summary>
+          <p>Das passiert, wenn Live-Blur an ist: Er nimmt den Bereich hinter der Insel lokal auf, dadurch fehlt sie in Screenshots und Streams. Ohne Live-Blur ist sie zu sehen.</p>
+        </details>
+        <details>
+          <summary>Was kommt als Nächstes?</summary>
+          <p>Geplant sind Windows-Benachrichtigungen, ein Game Strip mit FPS, PC Deck, eine OBS-Pill, eine Bottom Notch und Bluetooth-Akkustände.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="section" id="download">
+      <div class="cta-card reveal">
+        <p class="kicker">Download</p>
+        <h2>Hol dir die Insel <em>auf deinen PC.</em></h2>
+        <p>Ein Installer für beide Ausgaben. x64, mit .NET-Laufzeit, ohne Adminrechte.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="downloads/BossiPixel-Setup.exe" download>⬇ BossiPixel-Setup.exe herunterladen</a>
+        </div>
+        <p class="small">Version 0.3.0 · 57,8 MB · Windows 10 (2004+) &amp; 11</p>
+        <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
+        <p class="small hash">SHA-256: <code>25F2EAFF48D8033A9F6412CB5C7BEF7DF81C4417435EE0D05B3DF84360922F32</code></p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> BossXbaby · Gebaut ohne Build-Tools.</p>
+    <p><strong>BossiPixel</strong> · Version 0.3.0</p>
+    <p class="small">BossiPixel ist eine unabhängige App und steht in keiner Verbindung zu Apple Inc. „Dynamic Island“ ist eine Marke von Apple Inc.</p>
   </footer>
-
-  <!-- Island: schwebende Leiste unten, öffnet sich beim Hover/Tippen -->
-  <div class="dock" aria-label="Player">
-    <div class="dock-left"><span class="brand-mark small" aria-hidden="true">B</span><span>BossXbaby</span></div>
-    <div class="island" id="island" tabindex="0" role="button" aria-expanded="false" aria-label="Player öffnen">
-      <div class="island-compact">
-        <div class="island-art" id="island-art-small"></div>
-        <div class="island-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="island-full">
-        <div class="island-art big" id="island-art"></div>
-        <div class="island-body">
-          <p class="island-label">Läuft gerade</p>
-          <p class="island-title" id="island-title">Midnight Compile</p>
-          <p class="island-meta" id="island-meta">Lo-Fi · 2:48</p>
-          <div class="progress"><div class="progress-fill" id="progress"></div></div>
-          <div class="island-controls">
-            <button id="prev" aria-label="Vorheriger Track">⏮</button>
-            <button id="toggle" class="play-btn" aria-label="Abspielen">▶</button>
-            <button id="next" aria-label="Nächster Track">⏭</button>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="dock-right"><span id="clock">--:--</span></div>
-  </div>
 
   <script src="script.js"></script>
 </body>

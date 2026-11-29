@@ -28,6 +28,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html style.css script.js _site/
+          cp -r downloads _site/
           touch _site/.nojekyll
 
       - name: Configure Pages
