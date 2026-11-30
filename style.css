@@ -501,6 +501,58 @@ kbd {
   transition: background 0.2s;
 }
 .beta-link:hover { background: rgba(184, 255, 92, 0.12); }
+button.beta-link { background: transparent; font-family: var(--sans); cursor: pointer; border-color: rgba(255, 176, 77, 0.6); color: #ffb04d; }
+button.beta-link:hover { background: rgba(255, 176, 77, 0.12); }
+
+/* ===== Experimentell: Warnung + Bedingungen ===== */
+.badge.warn { background: #ffb04d; color: var(--night); }
+.edition-warn { margin: 18px 0 0; padding: 10px 14px; border-radius: 12px; background: rgba(255, 77, 94, 0.15); color: #ffd0d5; font-size: 14px; }
+
+.exp-dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid rgba(255, 77, 94, 0.45);
+  border-radius: 26px;
+  background: var(--night);
+  color: var(--ink);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+.exp-dialog::backdrop { background: rgba(5, 8, 20, 0.7); }
+.exp-inner { display: flex; flex-direction: column; gap: 14px; padding: 24px; max-height: calc(100vh - 34px); }
+.exp-head { display: flex; align-items: center; gap: 14px; }
+.exp-head .kicker { margin: 0; color: #ff8a96; }
+.exp-head h3 { margin: 2px 0 0; font-size: 22px; letter-spacing: -0.01em; }
+.exp-icon {
+  flex: none; display: grid; place-items: center;
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--red); font-size: 24px;
+}
+.exp-terms {
+  overflow-y: auto; min-height: 120px; flex: 1;
+  padding: 16px 18px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px; line-height: 1.55; color: var(--ink-soft);
+}
+.exp-terms h4 { margin: 14px 0 4px; font-size: 14px; color: #fff; }
+.exp-terms p { margin: 0; }
+.exp-terms strong { color: #fff; }
+.exp-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer; }
+.exp-check input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--red); cursor: pointer; }
+.exp-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.exp-actions .btn { padding: 12px 20px; font-size: 14px; border: 0; font-family: var(--sans); cursor: pointer; }
+.exp-actions .btn-ghost { border: 1px solid var(--glass-border); color: #fff; }
+.exp-download { background: var(--red); color: #fff; }
+.exp-download.is-locked { background: rgba(255, 255, 255, 0.1); color: var(--ink-muted); cursor: not-allowed; transform: none; }
+.exp-meta { margin: 0; text-align: right; }
+@media (max-width: 560px) {
+  /* Auf dem Handy scrollt das ganze Fenster statt eines kleinen Textkastens */
+  .exp-dialog { overflow-y: auto; }
+  .exp-inner { padding: 18px; max-height: none; }
+  .exp-terms { overflow: visible; flex: none; }
+  .exp-actions .btn { flex: 1; }
+  .exp-meta { text-align: left; }
+}
 .beta-body .small { margin: 12px 0 0; max-width: none; }
 .hash code { word-break: break-all; font-size: 11px; background: rgba(255, 255, 255, 0.08); }
 

@@ -97,6 +97,54 @@
     document.querySelectorAll(".screen, .mute-visual").forEach((el) => pauseIo.observe(el));
   }
 
+  /* ---------- Experimentell: Download erst nach Bestätigung ---------- */
+  const expDialog = document.getElementById("exp-dialog");
+  const expOpen = document.getElementById("exp-open");
+  const expRead = document.getElementById("exp-read");
+  const expRisk = document.getElementById("exp-risk");
+  const expDownload = document.getElementById("exp-download");
+  const EXP_FILE = "downloads/BossiPixel-Experimentell-Setup.exe";
+
+  function updateExpDownload() {
+    const ok = expRead.checked && expRisk.checked;
+    expDownload.classList.toggle("is-locked", !ok);
+    expDownload.setAttribute("aria-disabled", String(!ok));
+    expDownload.tabIndex = ok ? 0 : -1;
+    expDownload.textContent = ok ? "⬇ Auf eigene Gefahr herunterladen" : "Erst beide Punkte bestätigen";
+    // Der Link zur Datei existiert nur, solange beide Häkchen gesetzt sind
+    if (ok) {
+      expDownload.href = EXP_FILE;
+      expDownload.setAttribute("download", "");
+    } else {
+      expDownload.removeAttribute("href");
+      expDownload.removeAttribute("download");
+    }
+  }
+
+  if (expDialog && expOpen) {
+    expOpen.addEventListener("click", () => {
+      expRead.checked = false;
+      expRisk.checked = false;
+      updateExpDownload();
+      if (typeof expDialog.showModal === "function") expDialog.showModal();
+      else expDialog.setAttribute("open", "");
+      expDialog.querySelector(".exp-terms").scrollTop = 0;
+      expDialog.scrollTop = 0; // auf dem Handy mit der Überschrift beginnen
+    });
+    expRead.addEventListener("change", updateExpDownload);
+    expRisk.addEventListener("change", updateExpDownload);
+    expDownload.addEventListener("click", (e) => {
+      if (expDownload.classList.contains("is-locked")) {
+        e.preventDefault();
+        return;
+      }
+      setTimeout(() => expDialog.close(), 300);
+    });
+    expDialog.addEventListener("click", (e) => {
+      if (e.target === expDialog) expDialog.close(); // Klick auf den abgedunkelten Hintergrund
+    });
+  }
+
   /* ---------- Insel-Demo ---------- */
   const island = document.getElementById("island");
   const hint = document.getElementById("screen-hint");

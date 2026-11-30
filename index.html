@@ -37,7 +37,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.4.1</p>
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.5.0</p>
       <h1 class="reveal">
         Deine obere Kante.<br>
         <em>Jetzt kann sie alles.</em>
@@ -158,7 +158,7 @@
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">🎧</div>
           <h3>Spotify</h3>
-          <p>Steuert die Spotify-App direkt, ohne Anmeldung: Titel, Cover, Play/Pause, Vor/Zurück, Spulen, Zufall. In der Beta zusätzlich Playlists, Suche und Warteschlange.</p>
+          <p>Steuert die Spotify-App direkt, ohne Anmeldung: Titel, Cover, Play/Pause, Vor/Zurück, Spulen, Zufall. In der experimentellen Ausgabe zusätzlich Playlists, Suche und Warteschlange; die Standard-Ausgabe regelt die Lautstärke nur von Spotify.</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">⧉</div>
@@ -168,7 +168,7 @@
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">🔔</div>
           <h3>Erinnern</h3>
-          <p>In X Minuten, einmalig, täglich oder wöchentlich. Erledigt, 10 Minuten Snooze oder löschen. Ist eine fällig, klappt die Insel auf, auf Wunsch mit Ton.</p>
+          <p>Als Timer in X Minuten oder als Wecker zu einer genauen Uhrzeit, einmalig, täglich oder wöchentlich. Erledigt, 10 Minuten Snooze oder löschen. Ist eine fällig, klappt die Insel auf, auf Wunsch mit Ton.</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">📦</div>
@@ -236,8 +236,8 @@
     <section class="section" id="ausgaben">
       <div class="section-head reveal">
         <p class="kicker">Zwei Ausgaben</p>
-        <h2>Standard oder <em>Beta.</em></h2>
-        <p>Jede Ausgabe hat ihr eigenes Setup. Beide haben alle Funktionen, sie unterscheiden sich nur im Spotify-Tab. Wechseln: das Setup der anderen Ausgabe starten, es ersetzt die installierte, deine Einstellungen bleiben erhalten.</p>
+        <h2>Standard oder <em>Experimentell.</em></h2>
+        <p>Jede Ausgabe hat ihr eigenes Setup. Sie unterscheiden sich im Spotify-Tab; Experimentell hat zusätzlich Funktionen im Test. Wechseln: das Setup der anderen Ausgabe starten, es ersetzt die installierte, deine Einstellungen bleiben erhalten.</p>
       </div>
 
       <div class="editions reveal">
@@ -252,14 +252,16 @@
           </dl>
         </article>
         <article class="edition">
-          <p class="badge ghost">Für Tüftler</p>
-          <h3>Beta</h3>
+          <p class="badge warn">Auf eigene Gefahr</p>
+          <h3>Experimentell</h3>
           <dl>
             <dt>Spotify-Tab</dt><dd>zusätzlich Playlists, Suche, Warteschlange (einreihen, umsortieren, entfernen), Wiederholen</dd>
             <dt>Einrichtung</dt><dd>eigener Spotify-Entwicklerzugang, Schritt für Schritt im Setup erklärt</dd>
             <dt>Spotify Premium</dt><dd>nötig</dd>
+            <dt>Im Test</dt><dd>Lüfter-Tab: Temperaturen, Drehzahlen und Lüftersteuerung mit Adminrechten und Treiberzugriff</dd>
             <dt>Wer kann es nutzen</dt><dd>du und wenige freigeschaltete Konten (Vorgabe von Spotify)</dd>
           </dl>
+          <p class="edition-warn">⚠ Greift tief ins System ein. Nur für erfahrene Nutzer, Nutzung auf eigene Gefahr.</p>
         </article>
       </div>
     </section>
@@ -326,7 +328,7 @@
         </details>
         <details>
           <summary>Brauche ich Spotify Premium?</summary>
-          <p>Für die Standard-Ausgabe nicht. Nur die Beta mit Playlists, Suche und Warteschlange braucht Premium und einen eigenen Spotify-Entwicklerzugang.</p>
+          <p>Für die Standard-Ausgabe nicht. Nur die experimentelle Ausgabe mit Playlists, Suche und Warteschlange braucht Premium und einen eigenen Spotify-Entwicklerzugang.</p>
         </details>
         <details>
           <summary>Stört die Insel in Spielen?</summary>
@@ -367,12 +369,100 @@
       <div class="section-head reveal">
         <p class="kicker">Changelog</p>
         <h2>Was ist <em>neu?</em></h2>
-        <p>Alle Änderungen der letzten Versionen, für Standard und Beta.</p>
+        <p>Alle Änderungen der letzten Versionen, für Standard und Experimentell.</p>
       </div>
 
       <div class="changelog reveal">
         <details open>
-          <summary><span class="ver">0.4.1</span><span class="date">30.11.2026</span><span class="tag-new">Aktuell</span></summary>
+          <summary><span class="ver">0.5.0</span><span class="date">30.11.2026</span><span class="tag-new">Aktuell</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li><strong>Feinere Animationen:</strong> neue Einträge (Wecker, To-do, Clipboard, Aufnahmen) gleiten weich herein; CPU- und RAM-Anzeige fahren beim Öffnen von 0 auf ihren Wert und gleiten danach zu neuen Werten; Knöpfe, Tabs und Listeneinträge blenden den Hover weich ein und aus und geben beim Drücken leicht nach.</li>
+              <li><strong>Tooltips</strong> (wenn die Maus länger auf einer Funktion bleibt): dunkel, abgerundet, mit Schatten und weichem Einblenden statt des Windows-Standardkastens.</li>
+              <li><strong>Uhr mit Sekunden nach Atomzeit</strong> im System-Tab und im Uhr-Widget: Abgleich mit der PTB (Braunschweig, dieselbe Quelle wie atomuhr.de) beim Start und alle 30 Minuten; jede Ziffer rollt beim Wechsel weich nach oben. Darunter steht, wie weit die PC-Uhr abweicht.</li>
+              <li><strong>Aufnahmen anhören und zuschneiden</strong> im Rec-Tab: Wellenform, Bereich markieren oder an den Griffen ziehen, Auswahl abspielen (Leertaste), „Zuschneiden &amp; speichern“ legt eine neue WAV an („… (Schnitt).wav“, mit kurzer Ein-/Ausblendung gegen Knackser). Das Original bleibt.</li>
+              <li><strong>Widgets als Checkboxen</strong> im Tab „Mehr“: Haken = anzeigen, Haken weg = schließen, „+“ = zweites Fenster (höchstens 2). Neue Widgets erscheinen leicht versetzt statt übereinander.</li>
+              <li><strong>Wecker mit genauer Uhrzeit:</strong> Umschalter „Timer“ / „Wecker (Uhrzeit)“; Uhrzeit wie <code>07:30</code> oder mit Datum <code>24.12. 18:00</code>.</li>
+              <li><strong>Eigene Töne:</strong> schönere eingebaute Töne für Mikro stumm/an und einen Glocken-Weckton; für jeden lässt sich unter ⚙ eine eigene Datei wählen (WAV, MP3, …), mit Probe und Lautstärkeregler. Auch das Timer-Widget nutzt den Weckton. „Erledigt“/„Snooze“ beendet einen laufenden Weckton.</li>
+              <li><strong>Höhe passt sich der Liste an:</strong> Erinnerungs-Tab (bei automatischer Höhe) und To-do-Widget wachsen und schrumpfen weich mit der Anzahl der Einträge.</li>
+            </ul>
+            <h4>Nur Standard</h4>
+            <ul><li>Spotify-Tab: <strong>Lautstärke nur von Spotify</strong> (Regler, Prozent, Stummknopf).</li></ul>
+            <p class="cl-note">Nur Experimentell: keine eigenen Änderungen (alles oben gilt auch hier).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.4.6</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Nur Experimentell</h4>
+            <ul>
+              <li>Neu: <strong>rote Warnung im Lüfter-Tab</strong> beim ersten Öffnen: Alles, was dort eingestellt wird, liegt in der Hand des Nutzers; das BossiPixel-Team ist für keine Schäden verantwortlich. Erst nach dem roten Knopf unten („Ich habe verstanden, dass dieser Tab mein System beschädigen kann …“) erscheint die Steuerung. Die Bestätigung wird gespeichert und nur einmal abgefragt.</li>
+              <li>Setup: Die Warnseite bricht stille Installationen nicht mehr ab; die App warnt dann beim Start.</li>
+            </ul>
+            <p class="cl-note">Nur Standard: keine Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.4.5</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Nur Experimentell (bisher „Beta“)</h4>
+            <ul>
+              <li>Die Beta heißt jetzt <strong>„Experimentell“</strong>: in der App (⚙ ganz unten, Tooltips), im Setup-Titel und im Dateinamen BossiPixel-Experimentell-Setup.exe. Bestehende Installationen und Einstellungen laufen unverändert weiter.</li>
+              <li>Neu: <strong>Warnseite im Setup</strong> direkt nach der Begrüßung. Ohne Häkchen „auf eigene Gefahr“ geht es nicht weiter.</li>
+              <li>Neu: <strong>Warnung bei jedem Start</strong> der App. „OK“ startet auf eigene Gefahr, „Abbrechen“ beendet BossiPixel. Inhalt: Funktionen im Test können viel falsch machen (Überhitzung, Abstürze, Datenverlust, Hardwareschäden); das BossiPixel-Team übernimmt keine Verantwortung und keine Haftung.</li>
+            </ul>
+            <p class="cl-note">Nur Standard: keine Änderungen (keine Warnung, unverändert).</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.4.4</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Nur Standard</h4>
+            <ul>
+              <li>Neu in ⚙: <strong>„Größe der Insel“</strong>, bisher nur in der experimentellen Ausgabe. Jeder Wert hat einen eigenen Schalter und Regler: zugeklappt Breite automatisch nach Länge des Songtitels oder fest 120–520 px; ausgeklappt Breite 420–900 px (Standard 520 px); ausgeklappt Höhe automatisch je Tab oder fest 220–700 px.</li>
+              <li>Die ausgeklappte Größe ändert sich sofort beim Ziehen, das Fenster wächst mit und bleibt mittig.</li>
+            </ul>
+            <h4>Nur Experimentell</h4>
+            <ul>
+              <li>„Größe der Insel“ ist nicht mehr im Test, sondern fester Teil beider Ausgaben (an der Funktion ändert sich nichts).</li>
+              <li>Lüftersteuerung bleibt vorerst nur in der experimentellen Ausgabe und im Test.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.4.3</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Nur Experimentell (im Test)</h4>
+            <ul>
+              <li>Neu in ⚙ unter „Größe der Insel“: <strong>Breite und Höhe der ausgeklappten Insel</strong> (420–900 px breit, 220–700 px hoch; Höhe sonst automatisch je Tab). Das Fenster wächst mit.</li>
+              <li>Die zugeklappte Insel passt sich weiter automatisch an die Länge des Songtitels an, auch wenn die ausgeklappte Größe geändert wurde (oder wahlweise feste Breite).</li>
+            </ul>
+            <p class="cl-note">Nur Standard: keine Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.4.2</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul><li>Clipboard: die gewählte Kategorie (Text, Links, Bilder, Dateien) ist jetzt umrandet und hervorgehoben.</li></ul>
+            <h4>Nur Experimentell (im Test)</h4>
+            <ul>
+              <li>Neu: Tab <strong>Lüfter</strong> mit Temperaturen, Drehzahlen und Steuerung pro Lüfter (Auto oder 20–100 %), über einen eigenen Helfer mit Adminrechten und den Treiber PawnIO.</li>
+              <li>Neu in ⚙: <strong>Breite der Insel</strong> im zugeklappten Zustand, automatisch oder fest 120–520 px.</li>
+              <li>Experimentell-Installer enthält den Lüfter-Helfer (ca. 7,6 MB statt 6 MB).</li>
+            </ul>
+            <p class="cl-note">Nur Standard: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.4.1</span><span class="date">30.11.2026</span></summary>
           <div class="cl-body">
             <h4>Beide Ausgaben</h4>
             <ul>
@@ -380,7 +470,7 @@
               <li>Neu in ⚙: Klick-Ton an/aus und Lautstärke (5–100 %, Standard 40 %); beim Loslassen des Reglers klingt eine Probe.</li>
               <li>Die Audioausgabe schließt sich 3 s nach dem letzten Klick wieder, damit Windows weiter in den Energiesparmodus wechseln kann.</li>
             </ul>
-            <p class="cl-note">Nur Standard / nur Beta: keine eigenen Änderungen.</p>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
           </div>
         </details>
 
@@ -392,14 +482,14 @@
               <li>Neu: Design <strong>„Eigene“</strong> mit Farbwähler (Feld für Sättigung/Helligkeit, Farbton-Leiste, Hex-Eingabe, Vorschau). Die Insel färbt sich beim Ziehen sofort um, unten automatisch etwas dunkler; Widgets übernehmen die Farbe.</li>
               <li>Neu: <strong>Schneeflocken</strong>, solange die Insel aufgeklappt ist. In ⚙ an/aus und Dichte (5–100 %). Läuft mit ~30 Bildern pro Sekunde und nur im aufgeklappten Zustand.</li>
               <li>Neu: Form <strong>„Bündig an der Bildschirmkante“</strong>: Die Insel sitzt ohne Abstand oben am Hauptbildschirm, oben gerade und ohne Rand, nur unten abgerundet. „Schwebend“ bleibt wählbar.</li>
-              <li><strong>Zwei getrennte Installer</strong> statt einem mit Auswahl: BossiPixel-Standard-Setup.exe und BossiPixel-Beta-Setup.exe.</li>
+              <li><strong>Zwei getrennte Installer</strong> statt einem mit Auswahl.</li>
               <li>Installer <strong>ca. 6 MB statt 55 MB</strong>: Die .NET-Laufzeit ist nicht mehr eingebaut. Fehlt sie, lädt das Setup die .NET Desktop Runtime 10 einmalig von Microsoft nach (ca. 60 MB). Programmordner ca. 31 MB statt ca. 200 MB; Reste der alten, großen Installation werden beim Update entfernt.</li>
               <li>Kleinerer Build: keine Debug-Symbole, keine Paket-Dokumentation, nur deutsche und englische Sprachdateien.</li>
               <li>Behoben: Schneeflocken erschienen anfangs nur im oberen Drittel der Insel.</li>
             </ul>
             <h4>Nur Standard</h4>
             <ul><li>Setup ohne Spotify-Seiten: keine Einrichtung nötig.</li></ul>
-            <h4>Nur Beta</h4>
+            <h4>Nur Experimentell</h4>
             <ul><li>Setup zeigt weiterhin die Schritt-für-Schritt-Anleitung für den Spotify-Zugang und die Eingabe der Client ID.</li></ul>
           </div>
         </details>
@@ -418,7 +508,7 @@
               <li>Neuer <strong>Spotify-Tab ohne Anmeldung</strong>: steuert die Spotify-Desktop-App über die Windows-Mediensteuerung. Titel, Interpret, Cover, Play/Pause, Vor/Zurück, Spulen per Klick in die Leiste, Zufall, „Spotify öffnen“. Kein Developer-Portal, kein Premium, für jeden nutzbar.</li>
               <li>Steuert gezielt Spotify, auch wenn gleichzeitig etwas anderes (z. B. SoundCloud) läuft.</li>
             </ul>
-            <h4>Nur Beta</h4>
+            <h4>Nur Experimentell</h4>
             <ul>
               <li>Spotify-Tab wie bisher mit Playlists, Suche und Warteschlange (Web-API, eigene Client ID, Premium nötig).</li>
               <li>Setup mit Schritt-für-Schritt-Anleitung (10 Schritte) zum Anlegen der Spotify-App, Knopf zum Spotify-Dashboard und Seite für die Client ID.</li>
@@ -437,26 +527,64 @@
         <div class="hero-actions">
           <a class="btn btn-light" href="downloads/BossiPixel-Standard-Setup.exe" download>⬇ BossiPixel herunterladen</a>
         </div>
-        <p class="small">Version 0.4.1 · 6,3 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
+        <p class="small">Version 0.5.0 · 6,3 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
         <p class="small">Fehlt auf deinem PC die .NET Desktop Runtime 10, lädt das Setup sie einmalig von Microsoft nach (ca. 60 MB, fragt dann nach Adminrechten).</p>
         <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
-        <p class="small hash">SHA-256: <code>1575C95119D1FD93F1EA38817FE3E9F4E981080537654726C633AC1F92AAC59E</code></p>
+        <p class="small hash">SHA-256: <code>0367442547DE35B75973C52B1286864E18CAB038353F1BC3158784B053BB1BEF</code></p>
 
         <details class="beta-teaser">
-          <summary>Lust auf was Experimentelles? <span>Teste doch unsere Beta-Version!</span></summary>
+          <summary>Lust auf was Experimentelles? <span>Teste doch unsere experimentelle Version!</span></summary>
           <div class="beta-body">
-            <p>Die Beta hat zusätzlich Playlists, Suche, Warteschlange und Wiederholen im Spotify-Tab. Dafür brauchst du Spotify Premium und einen eigenen Spotify-Entwicklerzugang; das Setup erklärt die Einrichtung Schritt für Schritt.</p>
-            <a class="beta-link" href="downloads/BossiPixel-Beta-Setup.exe" download>⬇ Beta herunterladen</a>
-            <p class="small">Version 0.4.1 · 6,3 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
-            <p class="small hash">SHA-256: <code>DE0F4A025FC40048C35D8461269BA14091ECE9E9462863E472334FCFD7D211BF</code></p>
+            <p>Die experimentelle Ausgabe hat zusätzlich Playlists, Suche, Warteschlange und Wiederholen im Spotify-Tab sowie Funktionen im Test wie die Lüftersteuerung. Sie greift tief ins System ein und ist nur für erfahrene Nutzer gedacht.</p>
+            <button type="button" class="beta-link" id="exp-open">⚠ Experimentell herunterladen</button>
+            <p class="small">Vor dem Download musst du die Nutzungsbedingungen lesen und bestätigen.</p>
           </div>
         </details>
       </div>
     </section>
+
+    <!-- WARNUNG + NUTZUNGSBEDINGUNGEN EXPERIMENTELL -->
+    <dialog class="exp-dialog" id="exp-dialog" aria-labelledby="exp-title">
+      <form method="dialog" class="exp-inner">
+        <div class="exp-head">
+          <span class="exp-icon" aria-hidden="true">⚠</span>
+          <div>
+            <p class="kicker">Experimentelle Ausgabe</p>
+            <h3 id="exp-title">Warnung und Nutzungsbedingungen</h3>
+          </div>
+        </div>
+
+        <div class="exp-terms" tabindex="0" aria-label="Nutzungsbedingungen">
+          <p><strong>Bitte vollständig lesen, bevor du die experimentelle Ausgabe herunterlädst.</strong></p>
+          <h4>1. Funktionen im Test</h4>
+          <p>Die experimentelle Ausgabe von BossiPixel enthält Funktionen, die sich noch in der Entwicklung befinden und nicht ausreichend getestet sind. Sie können fehlerhaft sein, sich ohne Ankündigung ändern oder wieder entfallen.</p>
+          <h4>2. Tiefe Eingriffe ins System</h4>
+          <p>Einige Funktionen greifen tief in dein System ein, zum Beispiel die Lüftersteuerung mit Adminrechten und Treiberzugriff (PawnIO, LibreHardwareMonitor). Falsche Einstellungen oder Fehler in der Software können zu <strong>Überhitzung, Systemabstürzen, Datenverlust oder dauerhaften Schäden an der Hardware</strong> führen.</p>
+          <h4>3. Nur für erfahrene Nutzer</h4>
+          <p>Nutze diese Ausgabe nur, wenn du weißt, was du tust: wenn du verstehst, was Lüfterkurven, Temperaturgrenzen und Treiber bewirken, und wenn du einen Fehler selbst erkennen und rückgängig machen kannst. Im Zweifel nutze die Standard-Ausgabe.</p>
+          <h4>4. Nutzung auf eigene Gefahr</h4>
+          <p>Die experimentelle Ausgabe wird kostenlos und ohne Gewähr („wie besehen“) bereitgestellt. Die Installation und Nutzung erfolgen ausschließlich auf deine eigene Gefahr. Lege vorher eine Sicherung deiner wichtigen Daten an.</p>
+          <h4>5. Haftungsausschluss</h4>
+          <p>Soweit gesetzlich zulässig, übernehmen BossiPixel und das BossiPixel-Team keine Verantwortung und keine Haftung für Schäden, die durch das Herunterladen, die Installation oder die Nutzung der experimentellen Ausgabe entstehen, insbesondere nicht für Schäden an Hardware, Software oder Daten. Unberührt bleibt die Haftung, die gesetzlich nicht ausgeschlossen werden kann.</p>
+          <h4>6. Warnungen in der App</h4>
+          <p>Auch das Setup und die App selbst fragen diese Bestätigung ab: Das Setup verlangt ein Häkchen, die App zeigt die Warnung bei jedem Start, und der Lüfter-Tab warnt beim ersten Öffnen noch einmal gesondert.</p>
+        </div>
+
+        <label class="exp-check"><input type="checkbox" id="exp-read"> Ich habe die Warnung und die Nutzungsbedingungen vollständig gelesen und verstanden.</label>
+        <label class="exp-check"><input type="checkbox" id="exp-risk"> Ich nutze die experimentelle Ausgabe auf eigene Gefahr und mache BossiPixel nicht für Schäden an meinem System, meiner Hardware oder meinen Daten verantwortlich.</label>
+
+        <div class="exp-actions">
+          <button type="submit" class="btn btn-ghost" value="cancel">Abbrechen</button>
+          <a class="btn exp-download is-locked" id="exp-download" aria-disabled="true" role="button" tabindex="-1">Erst beide Punkte bestätigen</a>
+        </div>
+        <p class="small exp-meta">BossiPixel-Experimentell-Setup.exe · Version 0.5.0 · 8,0 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
+        <p class="small hash exp-meta">SHA-256: <code>2C571A720F12946D2E82FAF3134625A327A590C6851B6E1A22F6348F8C179198</code></p>
+      </form>
+    </dialog>
   </main>
 
   <footer class="footer">
-    <p><strong>BossiPixel</strong> · Version 0.4.1</p>
+    <p><strong>BossiPixel</strong> · Version 0.5.0</p>
     <p class="small">BossiPixel ist eine unabhängige App und steht in keiner Verbindung zu Apple Inc. „Dynamic Island“ ist eine Marke von Apple Inc.</p>
   </footer>
 
