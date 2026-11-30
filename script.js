@@ -20,29 +20,37 @@
       y: Math.random() * window.innerHeight * 0.7,
       r: Math.random() * 1.3 + 0.3,
       phase: Math.random() * Math.PI * 2,
-      speed: Math.random() * 0.02 + 0.005,
     }));
   }
 
-  function drawStars(t) {
+  // Sterne werden nur einmal gemalt (und neu bei Größenänderung), nicht in jedem Frame
+  function drawStars() {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    ctx.fillStyle = "#fff";
     for (const s of stars) {
       const fade = 1 - s.y / (window.innerHeight * 0.7);
-      const twinkle = reduceMotion ? 0.8 : 0.55 + 0.45 * Math.sin(s.phase + t * s.speed * 0.06);
-      ctx.globalAlpha = Math.max(0, twinkle * fade);
+      ctx.globalAlpha = Math.max(0, (0.5 + 0.5 * Math.sin(s.phase)) * fade);
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = "#fff";
       ctx.fill();
     }
-    if (!reduceMotion) requestAnimationFrame(drawStars);
   }
 
+  let resizeTimer;
+  let lastW = window.innerWidth;
+  let lastH = window.innerHeight;
   resizeStars();
-  requestAnimationFrame(drawStars);
+  drawStars();
   window.addEventListener("resize", () => {
-    resizeStars();
-    if (reduceMotion) drawStars(0);
+    // Auf dem Handy löst das Ein-/Ausblenden der Adressleiste resize aus: kleine Höhenänderungen ignorieren
+    if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 120) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      lastW = window.innerWidth;
+      lastH = window.innerHeight;
+      resizeStars();
+      drawStars();
+    }, 150);
   });
 
   /* ---------- Mobile Navigation ---------- */
@@ -79,6 +87,14 @@
     });
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  /* ---------- Dauer-Animationen anhalten, wenn sie nicht zu sehen sind ---------- */
+  if ("IntersectionObserver" in window) {
+    const pauseIo = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.classList.toggle("is-offscreen", !entry.isIntersecting);
+    });
+    document.querySelectorAll(".screen, .mute-visual").forEach((el) => pauseIo.observe(el));
   }
 
   /* ---------- Insel-Demo ---------- */
@@ -159,15 +175,16 @@
     last = performance.now();
   });
 
-  function tickProgress(now) {
-    if (playing) {
+  // Fortschritt nur aktualisieren, solange die Insel offen ist (einmal pro Sekunde reicht)
+  setInterval(() => {
+    const now = performance.now();
+    if (playing && island.classList.contains("is-open")) {
       pos = (pos + (now - last) / 1000 / 200) % 1; // ~3:20 Songlänge
-      progress.style.width = `${pos * 100}%`;
+      progress.style.transform = `scaleX(${pos})`;
     }
     last = now;
-    requestAnimationFrame(tickProgress);
-  }
-  if (!reduceMotion) requestAnimationFrame(tickProgress);
+  }, 1000);
+  progress.style.transform = `scaleX(${pos})`;
 
   // System: Mikro-Mute
   const muteBtn = document.getElementById("mute-btn");
