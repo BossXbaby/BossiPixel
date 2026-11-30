@@ -66,6 +66,7 @@
             <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           </div>
 
+          <canvas class="snow" id="demo-snow" aria-hidden="true"></canvas>
           <div class="island-full">
             <div class="tabs" role="tablist" aria-label="Tabs der Insel">
               <button role="tab" aria-selected="true" data-tab="musik" title="Musik">♪</button>
@@ -82,7 +83,7 @@
                 <div class="music-body">
                   <p class="p-title">Midnight Drive</p>
                   <p class="p-sub">Beispiel-Interpret · Spotify</p>
-                  <div class="progress" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+                  <canvas class="wave" id="demo-wave" aria-label="Song-Leiste, zum Spulen klicken"></canvas>
                   <div class="controls">
                     <button aria-label="Zurück">⏮</button>
                     <button class="play" id="play" aria-label="Pause">❚❚</button>
@@ -283,32 +284,113 @@
       </div>
     </section>
 
-    <!-- EINSTELLUNGEN -->
-    <section class="section">
+    <!-- EINSTELLUNGEN: Stil-Labor -->
+    <section class="section" id="stile">
       <div class="section-head reveal">
         <p class="kicker">Einstellungen</p>
-        <h2>So, wie du sie <em>haben willst.</em></h2>
+        <h2>Stell dir deine Insel <em>zusammen.</em></h2>
+        <p>Designs, Formen, Song-Leisten und Schnee aus der App, mit denselben Farben und Maßen. Probier sie hier aus; die Insel oben übernimmt deine Auswahl.</p>
       </div>
-      <div class="themes reveal" role="list">
-        <div class="theme" role="listitem"><span class="swatch black"></span>Black</div>
-        <div class="theme" role="listitem"><span class="swatch graphite"></span>Graphite</div>
-        <div class="theme" role="listitem"><span class="swatch lavender"></span>Lavender</div>
-        <div class="theme" role="listitem"><span class="swatch sage"></span>Sage</div>
-        <div class="theme" role="listitem"><span class="swatch custom"></span>Eigene Farbe</div>
+
+      <div class="styler reveal">
+        <div class="styler-stage">
+          <div class="screen-wall" aria-hidden="true"></div>
+          <div class="island style-island is-open is-playing" id="style-island" aria-label="Vorschau der Insel">
+            <div class="island-compact">
+              <div class="cover" aria-hidden="true"></div>
+              <span class="compact-title">Midnight Drive</span>
+              <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <canvas class="snow" id="style-snow" aria-hidden="true"></canvas>
+            <div class="island-full">
+              <div class="music">
+                <div class="cover big" aria-hidden="true"></div>
+                <div class="music-body">
+                  <p class="p-title">Midnight Drive</p>
+                  <p class="p-sub">Beispiel-Interpret · Spotify</p>
+                  <canvas class="wave" id="style-wave" aria-label="Song-Leiste, zum Spulen klicken"></canvas>
+                  <div class="controls">
+                    <button type="button" aria-label="Zurück">⏮</button>
+                    <button type="button" class="play" id="style-play" aria-label="Pause">❚❚</button>
+                    <button type="button" aria-label="Weiter">⏭</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="stage-toggle" id="style-toggle">Zuklappen</button>
+        </div>
+
+        <div class="styler-controls">
+          <fieldset class="ctl">
+            <legend>Design</legend>
+            <div class="seg themes-seg">
+              <button type="button" data-theme="Black" aria-pressed="true"><span class="swatch black"></span>Black</button>
+              <button type="button" data-theme="Graphite" aria-pressed="false"><span class="swatch graphite"></span>Graphite</button>
+              <button type="button" data-theme="Lavender" aria-pressed="false"><span class="swatch lavender"></span>Lavender</button>
+              <button type="button" data-theme="Sage" aria-pressed="false"><span class="swatch sage"></span>Sage</button>
+              <button type="button" class="custom-btn" data-theme="Eigene" aria-pressed="false" aria-expanded="false" aria-controls="cp">
+                <span class="swatch" id="custom-swatch"></span>Eigene<span class="caret" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <!-- Farbwähler wie in der App: Feld für Sättigung/Helligkeit, Farbton-Leiste, Hex-Eingabe -->
+            <div class="cp" id="cp" role="group" aria-label="Eigene Farbe wählen" hidden>
+              <div class="cp-sv" id="cp-sv" role="slider" tabindex="0" aria-label="Sättigung und Helligkeit" aria-valuemin="0" aria-valuemax="100">
+                <span class="cp-knob" id="cp-sv-knob"></span>
+              </div>
+              <div class="cp-hue" id="cp-hue" role="slider" tabindex="0" aria-label="Farbton" aria-valuemin="0" aria-valuemax="360">
+                <span class="cp-knob" id="cp-hue-knob"></span>
+              </div>
+              <div class="cp-presets" aria-label="Vorschläge">
+                <button type="button" data-hex="#5B5377" style="--c:#5B5377" aria-label="Violett-Grau"></button>
+                <button type="button" data-hex="#C2414B" style="--c:#C2414B" aria-label="Rot"></button>
+                <button type="button" data-hex="#C47A1E" style="--c:#C47A1E" aria-label="Orange"></button>
+                <button type="button" data-hex="#2F8F5B" style="--c:#2F8F5B" aria-label="Grün"></button>
+                <button type="button" data-hex="#1F7A8C" style="--c:#1F7A8C" aria-label="Petrol"></button>
+                <button type="button" data-hex="#2F5BD3" style="--c:#2F5BD3" aria-label="Blau"></button>
+                <button type="button" data-hex="#8E44C9" style="--c:#8E44C9" aria-label="Lila"></button>
+                <button type="button" data-hex="#C23C8A" style="--c:#C23C8A" aria-label="Pink"></button>
+              </div>
+              <div class="cp-row">
+                <span class="cp-preview" id="cp-preview" aria-hidden="true"></span>
+                <label class="cp-hex"><span aria-hidden="true">#</span><input id="cp-hex" maxlength="7" spellcheck="false" autocomplete="off" inputmode="text" aria-label="Hex-Farbe, z. B. 5B5377"></label>
+                <button type="button" class="cp-done" id="cp-done">Fertig</button>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="ctl">
+            <legend>Form</legend>
+            <div class="seg">
+              <button type="button" data-shape="floating" aria-pressed="true">Schwebend</button>
+              <button type="button" data-shape="flush" aria-pressed="false">Bündig an der Kante</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="ctl">
+            <legend>Song-Leiste</legend>
+            <div class="seg">
+              <button type="button" data-wave="line" aria-pressed="false">Linie</button>
+              <button type="button" data-wave="bars" aria-pressed="true">Wellenform</button>
+              <button type="button" data-wave="sine" aria-pressed="false">Sinus</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="ctl">
+            <legend>Deckkraft <output id="opacity-out">75 %</output></legend>
+            <input type="range" id="opacity" min="20" max="100" value="75" step="1">
+          </fieldset>
+
+          <fieldset class="ctl toggles">
+            <legend>Extras</legend>
+            <label class="switch"><input type="checkbox" id="snow-on" checked><span></span>Schnee beim Aufklappen</label>
+            <label class="switch"><input type="checkbox" id="rim-on" checked><span></span>Glänzender Rand</label>
+          </fieldset>
+        </div>
       </div>
-      <ul class="pills settings reveal">
-        <li>Deckkraft 20–100 %</li>
-        <li>Zuklapp-Verzögerung 100–1500 ms</li>
-        <li>Glänzender Rand</li>
-        <li>Live-Blur</li>
-        <li>Form: schwebend oder bündig wie eine Notch</li>
-        <li>Schnee beim Aufklappen</li>
-        <li>Klick-Ton mit Lautstärke</li>
-        <li>Song-Leiste: Linie, Wellenform, Sinus</li>
-        <li>Mit Windows starten</li>
-        <li>Ton bei Erinnerungen</li>
-        <li>Mausrad = Musik-Lautstärke</li>
-      </ul>
+
+      <p class="small more-settings reveal">Außerdem in ⚙: Größe der Insel, Zuklapp-Verzögerung, Live-Blur, Klick-Ton, eigene Töne, Fokus-Modus, Songtexte, Mit Windows starten.</p>
     </section>
 
     <!-- FAQ -->
