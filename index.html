@@ -7,9 +7,6 @@
   <meta name="description" content="Project Orbit ist eine schwebende Leiste oben in der Mitte deines Bildschirms, die beim Drüberfahren aufklappt: Musik, Spotify, Clipboard, Erinnerungen, Ablage, System, Aufnahme und mehr. Für Windows 10 und 11.">
   <meta name="theme-color" content="#1d3fd6">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cmask id='c' maskUnits='userSpaceOnUse'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath transform='rotate(-24 32 32)' d='M1,29 A31,11 0 0 0 63,29 L62.3,29 A30.3,5.6 0 0 1 1.7,29 Z' fill='%23000' stroke='%23000' stroke-width='3.2'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fff' stroke-width='6.4' mask='url(%23c)'/%3E%3Cpath transform='rotate(-24 32 32)' d='M1,29 A31,11 0 0 0 63,29 L62.3,29 A30.3,5.6 0 0 1 1.7,29 Z' fill='%231A6FE0'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -275,6 +272,21 @@
           <p class="edition-warn">⚠ Greift tief ins System ein. Nur für erfahrene Nutzer, Nutzung auf eigene Gefahr.</p>
         </article>
       </div>
+
+      <div class="warn-box edition-wrap reveal" role="note" aria-labelledby="exp-warn-title">
+        <span class="exp-icon" aria-hidden="true">⚠</span>
+        <div>
+          <h3 id="exp-warn-title">Bevor du die experimentelle Ausgabe nutzt</h3>
+          <ul>
+            <li>Funktionen im Test können instabil sein oder auf deinem System nicht funktionieren.</li>
+            <li>Falsche Lüfter- und Hardware-Einstellungen können zu Überhitzung, Abstürzen oder Schäden an der Hardware führen.</li>
+            <li>Behalte die Temperaturen im Blick und sorge für ausreichende Kühlung.</li>
+            <li>Die Lüftersteuerung ändert nichts von selbst: Du stellst jeden Wert bewusst ein. „Alle auf Auto“, Trennen, Beenden, ein Absturz des Helfers und Temperaturen über 90 °C geben alle Lüfter an das BIOS zurück; Werte werden nicht gespeichert.</li>
+            <li>Funktionen können sich ändern oder wieder wegfallen.</li>
+          </ul>
+          <p>Diese Hinweise ersetzen nicht deine eigene Vorsicht und ändern nichts an der gesetzlichen Haftung. Details in den <a href="nutzungsbedingungen.html#t3">Nutzungsbedingungen</a>.</p>
+        </div>
+      </div>
     </section>
 
     <!-- PRIVAT -->
@@ -282,14 +294,14 @@
       <div class="privacy reveal">
         <div>
           <p class="kicker">Privatsphäre</p>
-          <h2>Deine Daten <em>bleiben auf deinem PC.</em></h2>
-          <p>Alles liegt lokal in <code>%LOCALAPPDATA%\Project Orbit</code>. Die Insel taucht nicht in Alt+Tab oder der Taskleiste auf, stiehlt keinen Fokus und bleibt über anderen Fenstern.</p>
+          <h2>Kein Konto, kein Tracking, <em>keine Werbung.</em></h2>
+          <p>Deine Einstellungen, Aufnahmen und der Clipboard-Verlauf liegen lokal auf deinem PC, in <code>%LOCALAPPDATA%\Project Orbit</code> und deinen Ordnern für Musik, Bilder und Videos. Uns erreichen diese Daten nicht. Einige Funktionen verbinden sich aber mit Diensten Dritter: Spotify (experimentell), Songtexte, Wetter und der Zeitabgleich mit der PTB. Was dabei übertragen wird, steht in der <a href="datenschutz.html#app">Datenschutzerklärung</a>.</p>
         </div>
         <ul class="checks">
-          <li>Passwortmanager-Inhalte landen nicht im Clipboard-Verlauf</li>
-          <li>Das Spotify-Token wird verschlüsselt gespeichert</li>
+          <li>Keine Telemetrie, keine Absturzberichte, keine Werbung (geprüft im Quellcode von 0.7.5)</li>
+          <li>Passwortmanager-Inhalte landen nicht im Clipboard-Verlauf; angepinnte Einträge werden unverschlüsselt gespeichert</li>
+          <li>Das Spotify-Token wird mit Windows-Verschlüsselung gespeichert</li>
           <li>Songtexte kommen nur, wenn du sie einschaltest (von lrclib.net)</li>
-          <li>Fokus-Modus: keine Pop-ups und keine Töne</li>
         </ul>
       </div>
     </section>
@@ -704,10 +716,25 @@
         <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
         <p class="small hash">SHA-256: <code>3AE30B941367B09431FECDEE4F5893E54B0086F7339EF370D72B22339CC9ACC0</code></p>
 
+        <details class="dl-details">
+          <summary>Installation, Deinstallation und Sicherheit</summary>
+          <dl>
+            <dt>Version</dt><dd>0.7.5 (Standard und Experimentell)</dd>
+            <dt>System</dt><dd>Windows 10 ab Version 2004 oder Windows 11, 64-Bit (x64)</dd>
+            <dt>Voraussetzung</dt><dd>.NET Desktop Runtime 10. Fehlt sie, lädt das Setup sie von Microsoft herunter und installiert sie; dafür fragt Windows nach Adminrechten.</dd>
+            <dt>Adminrechte</dt><dd>Project Orbit selbst installiert sich nur für deinen Benutzer, ohne Adminrechte. Nur in der experimentellen Ausgabe startet der Lüfter-Helfer mit Adminrechten, und zwar erst, wenn du im Lüfter-Tab auf „Verbinden“ klickst.</dd>
+            <dt>Treiber</dt><dd>Das Setup installiert keine Treiber. Für die Lüftersteuerung der experimentellen Ausgabe installierst du den Treiber PawnIO bei Bedarf selbst von <a href="https://pawnio.eu" target="_blank" rel="noopener">pawnio.eu</a>.</dd>
+            <dt>Deinstallieren</dt><dd>Windows-Einstellungen → Apps → Installierte Apps → Project Orbit → Deinstallieren. Programmdateien, Verknüpfungen und Autostart werden entfernt. Deine Einstellungen in <code>%LOCALAPPDATA%\Project Orbit</code> sowie Aufnahmen, Screenshots und Videos bleiben erhalten und lassen sich von Hand löschen. Einen installierten PawnIO-Treiber entfernst du separat.</dd>
+            <dt>Signatur</dt><dd>Die Setup-Dateien sind <strong>nicht digital signiert</strong>. Windows kann deshalb nicht bestätigen, wer sie veröffentlicht hat.</dd>
+            <dt>SHA-256 prüfen</dt><dd>In PowerShell: <code>Get-FileHash .\ProjectOrbit-Standard-Setup.exe -Algorithm SHA256</code>. Stimmt der Wert mit dem hier angegebenen überein, wurde die Datei beim Herunterladen nicht verändert. Der Prüfwert steht auf derselben Website wie die Datei; er bestätigt deshalb nicht unabhängig, wer sie veröffentlicht hat.</dd>
+            <dt>Sicherheitslücke gefunden?</dt><dd>Bitte vertraulich melden: <a href="sicherheit.html">Sicherheit</a></dd>
+          </dl>
+        </details>
+
         <details class="beta-teaser">
           <summary>Lust auf was Experimentelles? <span>Teste doch unsere experimentelle Version!</span></summary>
           <div class="beta-body">
-            <p>Die experimentelle Ausgabe hat zusätzlich Playlists, Suche, Warteschlange und Wiederholen im Spotify-Tab sowie Funktionen im Test wie die Lüftersteuerung. Sie greift tief ins System ein und ist nur für erfahrene Nutzer gedacht.</p>
+            <p>Die experimentelle Ausgabe hat zusätzlich Playlists, Suche, Warteschlange und Wiederholen im Spotify-Tab sowie Funktionen im Test wie die Lüftersteuerung. Sie greift tief ins System ein und ist nur für erfahrene Nutzer gedacht. Falsche Lüfter-Einstellungen können zu Überhitzung oder Hardware-Schäden führen; behalte die Temperaturen im Blick.</p>
             <button type="button" class="beta-link" id="exp-open">⚠ Experimentell herunterladen</button>
             <p class="small">Vor dem Download musst du die Nutzungsbedingungen lesen und bestätigen.</p>
           </div>
@@ -734,16 +761,18 @@
           <p>Einige Funktionen greifen tief in dein System ein, zum Beispiel die Lüftersteuerung mit Adminrechten und Treiberzugriff (PawnIO, LibreHardwareMonitor). Falsche Einstellungen oder Fehler in der Software können zu <strong>Überhitzung, Systemabstürzen, Datenverlust oder dauerhaften Schäden an der Hardware</strong> führen.</p>
           <h4>3. Nur für erfahrene Nutzer</h4>
           <p>Nutze diese Ausgabe nur, wenn du weißt, was du tust: wenn du verstehst, was Lüfterkurven, Temperaturgrenzen und Treiber bewirken, und wenn du einen Fehler selbst erkennen und rückgängig machen kannst. Im Zweifel nutze die Standard-Ausgabe.</p>
-          <h4>4. Nutzung auf eigene Gefahr</h4>
-          <p>Die experimentelle Ausgabe wird kostenlos und ohne Gewähr („wie besehen“) bereitgestellt. Die Installation und Nutzung erfolgen ausschließlich auf deine eigene Gefahr. Lege vorher eine Sicherung deiner wichtigen Daten an.</p>
-          <h4>5. Haftungsausschluss</h4>
-          <p>Soweit gesetzlich zulässig, übernehmen Project Orbit und das Project-Orbit-Team keine Verantwortung und keine Haftung für Schäden, die durch das Herunterladen, die Installation oder die Nutzung der experimentellen Ausgabe entstehen, insbesondere nicht für Schäden an Hardware, Software oder Daten. Unberührt bleibt die Haftung, die gesetzlich nicht ausgeschlossen werden kann.</p>
-          <h4>6. Warnungen in der App</h4>
-          <p>Auch das Setup und die App selbst fragen diese Bestätigung ab: Das Setup verlangt ein Häkchen, die App zeigt die Warnung bei jedem Start, und der Lüfter-Tab warnt beim ersten Öffnen noch einmal gesondert.</p>
+          <h4>4. Vorsicht bei Hardware-Einstellungen</h4>
+          <p>Behalte die Temperaturen im Blick und sorge für ausreichende Kühlung. Die Lüftersteuerung ändert nichts von selbst; du stellst jeden Wert bewusst ein. Sie regelt nie unter 20 % und gibt alle Lüfter an das BIOS zurück bei „Alle auf Auto“, beim Trennen, beim Beenden, bei einem Absturz des Helfers und bei CPU- oder GPU-Temperaturen über 90 °C. Werte werden nicht gespeichert. Das verringert Risiken, schließt sie aber nicht aus.</p>
+          <h4>5. Nutzung auf eigenes Risiko</h4>
+          <p>Die experimentelle Ausgabe wird kostenlos bereitgestellt. Du entscheidest selbst, welche Funktionen du nutzt und welche Einstellungen du änderst. Lege vorher eine Sicherung deiner wichtigen Daten an.</p>
+          <h4>6. Haftung</h4>
+          <p>Da Project Orbit unentgeltlich überlassen wird, haften wir nach den gesetzlichen Vorschriften grundsätzlich nur für Vorsatz und grobe Fahrlässigkeit. Die Haftung für Schäden aus der Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und in allen anderen Fällen, in denen sie gesetzlich nicht beschränkt werden kann, bleibt unberührt. Diese Warnung ändert nichts an der gesetzlichen Haftung. Es gelten die <a href="nutzungsbedingungen.html" target="_blank" rel="noopener">Nutzungsbedingungen</a>.</p>
+          <h4>7. Warnungen in der App</h4>
+          <p>Auch das Setup und die App selbst weisen auf die Risiken hin: Das Setup verlangt ein Häkchen, die App zeigt die Warnung bei jedem Start, und der Lüfter-Tab warnt beim ersten Öffnen noch einmal gesondert.</p>
         </div>
 
         <label class="exp-check"><input type="checkbox" id="exp-read"> Ich habe die Warnung und die Nutzungsbedingungen vollständig gelesen und verstanden.</label>
-        <label class="exp-check"><input type="checkbox" id="exp-risk"> Ich nutze die experimentelle Ausgabe auf eigene Gefahr und mache Project Orbit nicht für Schäden an meinem System, meiner Hardware oder meinen Daten verantwortlich.</label>
+        <label class="exp-check"><input type="checkbox" id="exp-risk"> Ich habe verstanden, dass experimentelle Funktionen mein System, meine Hardware oder meine Daten beschädigen können, und nutze sie auf eigenes Risiko.</label>
 
         <div class="exp-actions">
           <button type="submit" class="btn btn-ghost" value="cancel">Abbrechen</button>
@@ -756,8 +785,17 @@
   </main>
 
   <footer class="footer">
-    <p><strong>Project Orbit</strong> · Version 0.7.5</p>
-    <p class="small">Project Orbit ist eine unabhängige App und steht in keiner Verbindung zu Apple Inc. „Dynamic Island“ ist eine Marke von Apple Inc.</p>
+    <nav aria-label="Rechtliches">
+      <ul class="legal-links">
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+        <li><a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></li>
+        <li><a href="lizenzen.html">Drittanbieter-Lizenzen</a></li>
+        <li><a href="sicherheit.html">Sicherheit</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+    <p><strong>Project Orbit</strong> · Version 0.7.5 · kostenlos</p>
+    <p class="small marks">Project Orbit ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple, Spotify, Discord oder Microsoft; es wird von diesen Unternehmen weder unterstützt noch empfohlen. „Dynamic Island“ ist eine Marke von Apple Inc., „Spotify“ eine Marke von Spotify AB, „Discord“ eine Marke von Discord Inc., „Windows“ eine Marke der Microsoft Corporation.</p>
     <p class="credits"><span>Founder &amp; Dev <strong>6Bitez</strong></span><span>Co-Founder &amp; Dev <strong>TekkMcs</strong></span></p>
   </footer>
 
