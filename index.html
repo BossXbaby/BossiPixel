@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BossiPixel · Dynamic Island für Windows</title>
-  <meta name="description" content="BossiPixel ist eine schwebende Leiste oben in der Mitte deines Bildschirms, die beim Drüberfahren aufklappt: Musik, Spotify, Clipboard, Erinnerungen, Ablage, System, Aufnahme und mehr. Für Windows 10 und 11.">
+  <title>Project Orbit · Dynamic Island für Windows</title>
+  <meta name="description" content="Project Orbit ist eine schwebende Leiste oben in der Mitte deines Bildschirms, die beim Drüberfahren aufklappt: Musik, Spotify, Clipboard, Erinnerungen, Ablage, System, Aufnahme und mehr. Für Windows 10 und 11.">
   <meta name="theme-color" content="#1d3fd6">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3Cmask id='c' maskUnits='userSpaceOnUse'%3E%3Crect width='64' height='64' fill='%23fff'/%3E%3Cpath transform='rotate(-24 32 32)' d='M1,29 A31,11 0 0 0 63,29 L62.3,29 A30.3,5.6 0 0 1 1.7,29 Z' fill='%23000' stroke='%23000' stroke-width='3.2'/%3E%3C/mask%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fff' stroke-width='6.4' mask='url(%23c)'/%3E%3Cpath transform='rotate(-24 32 32)' d='M1,29 A31,11 0 0 0 63,29 L62.3,29 A30.3,5.6 0 0 1 1.7,29 Z' fill='%231A6FE0'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,9 +17,18 @@
 
   <header class="nav-wrap">
     <nav class="nav" aria-label="Hauptnavigation">
-      <a class="brand" href="#top" aria-label="BossiPixel, zum Seitenanfang">
-        <span class="brand-mark" aria-hidden="true">B</span>
-        <span>BossiPixel</span>
+      <a class="brand" href="#top" aria-label="Project Orbit, zum Seitenanfang">
+        <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <mask id="orbit-cut" maskUnits="userSpaceOnUse">
+              <rect width="64" height="64" fill="#fff"/>
+              <path transform="rotate(-24 32 32)" d="M1,29 A31,11 0 0 0 63,29 L62.3,29 A30.3,5.6 0 0 1 1.7,29 Z" fill="#000" stroke="#000" stroke-width="3.2" stroke-linejoin="round"/>
+            </mask>
+          </defs>
+          <circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="6.4" mask="url(#orbit-cut)"/>
+          <path transform="rotate(-24 32 32)" d="M1,29 A31,11 0 0 0 63,29 L62.3,29 A30.3,5.6 0 0 1 1.7,29 Z" fill="#1A6FE0"/>
+        </svg>
+        <span>Project Orbit</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menü öffnen">
         <span></span><span></span>
@@ -37,13 +47,13 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.5.0</p>
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.7.0</p>
       <h1 class="reveal">
         Deine obere Kante.<br>
         <em>Jetzt kann sie alles.</em>
       </h1>
       <p class="lead reveal">
-        BossiPixel ist eine „Dynamic Island“ für Windows: eine schwebende Leiste oben in der Mitte
+        Project Orbit ist eine „Dynamic Island“ für Windows: eine schwebende Leiste oben in der Mitte
         deines Bildschirms, die beim Drüberfahren aufklappt. Musik, Spotify, Clipboard, Erinnerungen,
         Dateiablage, Systemwerte und Aufnahme an einem Ort.
       </p>
@@ -55,7 +65,7 @@
 
     <!-- DEMO -->
     <section class="section demo-section" id="demo">
-      <div class="screen reveal" aria-label="Interaktive Vorschau der BossiPixel-Insel">
+      <div class="screen reveal" aria-label="Interaktive Vorschau der Project-Orbit-Insel">
         <div class="screen-wall" aria-hidden="true"></div>
 
         <div class="island" id="island" tabindex="0" role="button" aria-expanded="false" aria-label="Insel öffnen">
@@ -132,7 +142,7 @@
 
             <div class="panel" data-panel="rec" role="tabpanel">
               <p class="p-label">Systemton aufnehmen</p>
-              <p class="p-hint">Alles, was aus den Lautsprechern kommt, ohne Mikrofon, als WAV nach <code>Musik\BossiPixel</code>.</p>
+              <p class="p-hint">Alles, was aus den Lautsprechern kommt, ohne Mikrofon, als WAV nach <code>Musik\Project Orbit</code>.</p>
               <button class="rec-btn" id="rec-btn"><span class="rec-dot"></span> Aufnahme starten</button>
             </div>
           </div>
@@ -184,7 +194,7 @@
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">⏺</div>
           <h3>Rec</h3>
-          <p>Nimmt den Systemton auf, also alles aus den Lautsprechern, ohne Mikrofon. Als WAV in <code>Musik\BossiPixel</code>, mit Liste zum Abspielen und „Im Explorer zeigen“.</p>
+          <p>Nimmt den Systemton auf und schneidet ihn direkt in der Insel zu. Dazu Screenshots (ganzer Bildschirm oder Bereich) und Bildschirmvideos als MP4. Die Insel selbst ist auf Bildern und Videos ausgeblendet.</p>
         </article>
         <article class="card reveal">
           <div class="card-icon" aria-hidden="true">⋯</div>
@@ -204,7 +214,7 @@
           <ul class="checks">
             <li>Kürzel unter ⚙ frei änderbar</li>
             <li>Rückmeldung in der Insel, per Ton und mit rotem Symbol</li>
-            <li>Beim Beenden hebt BossiPixel einen selbst gesetzten Mute wieder auf</li>
+            <li>Beim Beenden hebt Project Orbit einen selbst gesetzten Mute wieder auf</li>
           </ul>
         </div>
         <div class="mute-visual" aria-hidden="true">
@@ -227,7 +237,7 @@
         <article class="card tall reveal">
           <p class="kicker">AI-Agent-Monitor</p>
           <h3 class="h3-big">Sieh, wann dein Agent <em>dich braucht.</em></h3>
-          <pre class="code"><code>echo waiting for approval&gt; "%LOCALAPPDATA%\BossiPixel\agents\claude.txt"</code></pre>
+          <pre class="code"><code>echo waiting for approval&gt; "%LOCALAPPDATA%\Project Orbit\agents\claude.txt"</code></pre>
           <p>Eine Textdatei pro Agent, die erste Zeile ist der Status. Beginnt sie mit <code>waiting</code>, klappt die Insel auf. Agents melden sich nicht von selbst; das richtest du per Hook oder Skript ein.</p>
         </article>
       </div>
@@ -273,7 +283,7 @@
         <div>
           <p class="kicker">Privatsphäre</p>
           <h2>Deine Daten <em>bleiben auf deinem PC.</em></h2>
-          <p>Alles liegt lokal in <code>%LOCALAPPDATA%\BossiPixel</code>. Die Insel taucht nicht in Alt+Tab oder der Taskleiste auf, stiehlt keinen Fokus und bleibt über anderen Fenstern.</p>
+          <p>Alles liegt lokal in <code>%LOCALAPPDATA%\Project Orbit</code>. Die Insel taucht nicht in Alt+Tab oder der Taskleiste auf, stiehlt keinen Fokus und bleibt über anderen Fenstern.</p>
         </div>
         <ul class="checks">
           <li>Passwortmanager-Inhalte landen nicht im Clipboard-Verlauf</li>
@@ -390,7 +400,7 @@
         </div>
       </div>
 
-      <p class="small more-settings reveal">Außerdem in ⚙: Größe der Insel, Zuklapp-Verzögerung, Live-Blur, Klick-Ton, eigene Töne, Fokus-Modus, Songtexte, Mit Windows starten.</p>
+      <p class="small more-settings reveal">Außerdem in ⚙: Position oben oder unten, Aufklapp-Animation Feder oder Pyramide, Größe der Insel, Zuklapp-Verzögerung, Live-Blur, Klick-Ton, eigene Töne, Fokus-Modus, Songtexte, Mit Windows starten.</p>
     </section>
 
     <!-- FAQ -->
@@ -401,7 +411,7 @@
       </div>
       <div class="faq reveal">
         <details>
-          <summary>Auf welchen PCs läuft BossiPixel?</summary>
+          <summary>Auf welchen PCs läuft Project Orbit?</summary>
           <p>Windows 10 ab Version 2004 und Windows 11, auf x64-PCs. Die Insel erscheint auf dem Hauptmonitor.</p>
         </details>
         <details>
@@ -440,7 +450,7 @@
         <div class="discord-text">
           <p class="kicker">Community</p>
           <h2>Noch Fragen? <em>Komm auf unseren Discord.</em></h2>
-          <p>Hilfe beim Einrichten, Ideen für neue Funktionen, Fehler melden oder einfach mitreden: Im BossiPixel-Discord bekommst du Antworten und erfährst als Erstes von neuen Versionen.</p>
+          <p>Hilfe beim Einrichten, Ideen für neue Funktionen, Fehler melden oder einfach mitreden: Im Project-Orbit-Discord bekommst du Antworten und erfährst als Erstes von neuen Versionen.</p>
         </div>
         <a class="btn btn-discord" href="https://discord.gg/HFZYUVVVRP" target="_blank" rel="noopener">Discord beitreten</a>
       </div>
@@ -456,7 +466,66 @@
 
       <div class="changelog reveal">
         <details open>
-          <summary><span class="ver">0.5.0</span><span class="date">30.11.2026</span><span class="tag-new">Aktuell</span></summary>
+          <summary><span class="ver">0.7.0</span><span class="date">01.12.2026</span><span class="tag-new">Aktuell</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li><strong>Neuer Name: Project Orbit.</strong> Überall in der App: Programm, Startmenü- und Desktop-Verknüpfung, Programmordner, Setup-Dateien (ProjectOrbit-Standard-Setup.exe, ProjectOrbit-Experimentell-Setup.exe), Fenstertitel, Warnungen und Einstellungen.</li>
+              <li><strong>Nichts geht verloren:</strong> Beim ersten Start übernimmt Project Orbit automatisch alle Daten der vorherigen Version (Einstellungen, Design, Spotify-Anmeldung, Wecker, To-dos, Clipboard, Ablage) sowie die Ordner für Aufnahmen, Screenshots und Videos. Der Autostart wird umgestellt. Das Setup ersetzt die alte Installation und räumt alten Programmordner und alte Verknüpfungen weg.</li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.6.0</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li>Neu: <strong>Rec-Tab in zwei Spalten.</strong> Links wie bisher Ton aufnehmen, anhören und zuschneiden; rechts <strong>Bildschirm</strong>: Screenshot des ganzen Hauptmonitors, <strong>Bereich…</strong> (Rahmen mit der Maus aufziehen, Größe in Pixeln wird angezeigt, Esc bricht ab) und <strong>Video</strong> als MP4 (H.264, 30 Bilder/s, mit Mauszeiger, wahlweise mit Systemton als AAC). Screenshots landen im Bilder-Ordner und in der Zwischenablage, Videos im Videos-Ordner. Insel und Widgets sind auf Bildern und Videos automatisch ausgeblendet. Unten die letzten Bilder und Videos, Doppelklick öffnet.</li>
+              <li><strong>Flüssigeres Menü:</strong> Abfragen, die bisher auf dem Bedien-Thread liefen und das Menü mehrmals pro Sekunde kurz stocken ließen, laufen jetzt im Hintergrund oder seltener: Mikrofon-Prüfung (alle 2 s, ~10 ms) im Hintergrund; Suche der Audio-Sitzung für die App-Lautstärke (~15 ms, Musik- und Spotify-Tab) im Hintergrund, Prozessnamen werden gemerkt; Systemlautstärke: die Verbindung zum Gerät bleibt offen (vorher bei jedem Lesen und jeder Reglerbewegung neu aufgebaut, ~8 ms), gelesen wird im Hintergrund.</li>
+              <li><strong>Weniger Arbeit bei zugeklappter Insel:</strong> Sekunden-Uhr, CPU/RAM-Anzeige, Spotify-Abfrage sowie Musik-Zeit, Wellenform, Liedtext und Lautstärke werden nur aktualisiert, wenn die Insel offen ist. Beim Aufklappen kommt sofort ein frischer Stand.</li>
+              <li>Aufgeräumt: überflüssige Verweise entfernt.</li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.5.3</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li>Fix Pyramide: An den Seiten der Insel erschienen dunkle, falsch herum gewölbte Kanten wie ein Rahmen. Die Kehlen sind jetzt Teil der Inselform selbst: gleiche Farbe, gleicher Verlauf und Glanz, keine Nahtstellen mehr, und sie wölben sich richtig nach innen in die Bildschirmkante.</li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.5.2</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li>Neu in ⚙ unter „Aufklapp-Animation“: <strong>Pyramide</strong> als Alternative zur Feder. Beim Drüberfahren breiten sich zuerst die Kanten weit an der Bildschirmkante aus (wie der Fuß einer Pyramide), danach wächst die Insel in die Tiefe und die Kanten ziehen sich weich zurück; am Ende sieht die Insel aus wie immer. Wirkt nur bei Form „Bündig an der Bildschirmkante“ und bringt einen fließenden Übergang zur Kante mit (runde Kehlen links und rechts). Beim Zuklappen läuft sie abgeschwächt rückwärts.</li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.5.1</span><span class="date">30.11.2026</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li>Neu in ⚙ unter „Position“: Insel <strong>oben</strong> oder <strong>unten</strong> (über der Taskleiste). Unten klappt sie nach oben auf, „bündig“ klebt sie an der unteren Kante, die Pfeile zum Minimieren zeigen nach unten.</li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.5.0</span><span class="date">30.11.2026</span></summary>
           <div class="cl-body">
             <h4>Beide Ausgaben</h4>
             <ul>
@@ -480,7 +549,7 @@
           <div class="cl-body">
             <h4>Nur Experimentell</h4>
             <ul>
-              <li>Neu: <strong>rote Warnung im Lüfter-Tab</strong> beim ersten Öffnen: Alles, was dort eingestellt wird, liegt in der Hand des Nutzers; das BossiPixel-Team ist für keine Schäden verantwortlich. Erst nach dem roten Knopf unten („Ich habe verstanden, dass dieser Tab mein System beschädigen kann …“) erscheint die Steuerung. Die Bestätigung wird gespeichert und nur einmal abgefragt.</li>
+              <li>Neu: <strong>rote Warnung im Lüfter-Tab</strong> beim ersten Öffnen: Alles, was dort eingestellt wird, liegt in der Hand des Nutzers; das Project-Orbit-Team ist für keine Schäden verantwortlich. Erst nach dem roten Knopf unten („Ich habe verstanden, dass dieser Tab mein System beschädigen kann …“) erscheint die Steuerung. Die Bestätigung wird gespeichert und nur einmal abgefragt.</li>
               <li>Setup: Die Warnseite bricht stille Installationen nicht mehr ab; die App warnt dann beim Start.</li>
             </ul>
             <p class="cl-note">Nur Standard: keine Änderungen.</p>
@@ -492,9 +561,9 @@
           <div class="cl-body">
             <h4>Nur Experimentell (bisher „Beta“)</h4>
             <ul>
-              <li>Die Beta heißt jetzt <strong>„Experimentell“</strong>: in der App (⚙ ganz unten, Tooltips), im Setup-Titel und im Dateinamen BossiPixel-Experimentell-Setup.exe. Bestehende Installationen und Einstellungen laufen unverändert weiter.</li>
+              <li>Die Beta heißt jetzt <strong>„Experimentell“</strong>: in der App (⚙ ganz unten, Tooltips), im Setup-Titel und im Dateinamen ProjectOrbit-Experimentell-Setup.exe. Bestehende Installationen und Einstellungen laufen unverändert weiter.</li>
               <li>Neu: <strong>Warnseite im Setup</strong> direkt nach der Begrüßung. Ohne Häkchen „auf eigene Gefahr“ geht es nicht weiter.</li>
-              <li>Neu: <strong>Warnung bei jedem Start</strong> der App. „OK“ startet auf eigene Gefahr, „Abbrechen“ beendet BossiPixel. Inhalt: Funktionen im Test können viel falsch machen (Überhitzung, Abstürze, Datenverlust, Hardwareschäden); das BossiPixel-Team übernimmt keine Verantwortung und keine Haftung.</li>
+              <li>Neu: <strong>Warnung bei jedem Start</strong> der App. „OK“ startet auf eigene Gefahr, „Abbrechen“ beendet Project Orbit. Inhalt: Funktionen im Test können viel falsch machen (Überhitzung, Abstürze, Datenverlust, Hardwareschäden); das Project-Orbit-Team übernimmt keine Verantwortung und keine Haftung.</li>
             </ul>
             <p class="cl-note">Nur Standard: keine Änderungen (keine Warnung, unverändert).</p>
           </div>
@@ -583,7 +652,7 @@
             <ul>
               <li>Neu: <strong>zwei Ausgaben</strong> einer App. Das Setup fragt, welche installiert wird, und merkt sich die Wahl für das nächste Update. Die Ausgabe steht in <code>edition.txt</code> im Programmordner.</li>
               <li>Neu in ⚙: Anzeige von Version und Ausgabe ganz unten.</li>
-              <li>Programm, Daten- und Aufnahmeordner heißen jetzt <strong>BossiPixel</strong>; Einstellungen, Spotify-Anmeldung, Aufnahmen und Autostart werden beim ersten Start übernommen.</li>
+              <li>Programm-, Daten- und Aufnahmeordner haben neue Namen; Einstellungen, Spotify-Anmeldung, Aufnahmen und Autostart werden beim ersten Start übernommen.</li>
             </ul>
             <h4>Nur Standard</h4>
             <ul>
@@ -607,12 +676,12 @@
         <h2>Hol dir die Insel <em>auf deinen PC.</em></h2>
         <p>Die Standard-Ausgabe: alle Funktionen, keine Einrichtung, kein Spotify Premium nötig.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="downloads/BossiPixel-Standard-Setup.exe" download>⬇ BossiPixel herunterladen</a>
+          <a class="btn btn-light" href="downloads/ProjectOrbit-Standard-Setup.exe" download>⬇ Project Orbit herunterladen</a>
         </div>
-        <p class="small">Version 0.5.0 · 6,3 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
+        <p class="small">Version 0.7.0 · 6,4 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
         <p class="small">Fehlt auf deinem PC die .NET Desktop Runtime 10, lädt das Setup sie einmalig von Microsoft nach (ca. 60 MB, fragt dann nach Adminrechten).</p>
         <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
-        <p class="small hash">SHA-256: <code>0367442547DE35B75973C52B1286864E18CAB038353F1BC3158784B053BB1BEF</code></p>
+        <p class="small hash">SHA-256: <code>A8BF814A2222A8604886F1A8DCAE9FD6A0A4341339C55C550F2FA39BF39A3F09</code></p>
 
         <details class="beta-teaser">
           <summary>Lust auf was Experimentelles? <span>Teste doch unsere experimentelle Version!</span></summary>
@@ -639,7 +708,7 @@
         <div class="exp-terms" tabindex="0" aria-label="Nutzungsbedingungen">
           <p><strong>Bitte vollständig lesen, bevor du die experimentelle Ausgabe herunterlädst.</strong></p>
           <h4>1. Funktionen im Test</h4>
-          <p>Die experimentelle Ausgabe von BossiPixel enthält Funktionen, die sich noch in der Entwicklung befinden und nicht ausreichend getestet sind. Sie können fehlerhaft sein, sich ohne Ankündigung ändern oder wieder entfallen.</p>
+          <p>Die experimentelle Ausgabe von Project Orbit enthält Funktionen, die sich noch in der Entwicklung befinden und nicht ausreichend getestet sind. Sie können fehlerhaft sein, sich ohne Ankündigung ändern oder wieder entfallen.</p>
           <h4>2. Tiefe Eingriffe ins System</h4>
           <p>Einige Funktionen greifen tief in dein System ein, zum Beispiel die Lüftersteuerung mit Adminrechten und Treiberzugriff (PawnIO, LibreHardwareMonitor). Falsche Einstellungen oder Fehler in der Software können zu <strong>Überhitzung, Systemabstürzen, Datenverlust oder dauerhaften Schäden an der Hardware</strong> führen.</p>
           <h4>3. Nur für erfahrene Nutzer</h4>
@@ -647,27 +716,28 @@
           <h4>4. Nutzung auf eigene Gefahr</h4>
           <p>Die experimentelle Ausgabe wird kostenlos und ohne Gewähr („wie besehen“) bereitgestellt. Die Installation und Nutzung erfolgen ausschließlich auf deine eigene Gefahr. Lege vorher eine Sicherung deiner wichtigen Daten an.</p>
           <h4>5. Haftungsausschluss</h4>
-          <p>Soweit gesetzlich zulässig, übernehmen BossiPixel und das BossiPixel-Team keine Verantwortung und keine Haftung für Schäden, die durch das Herunterladen, die Installation oder die Nutzung der experimentellen Ausgabe entstehen, insbesondere nicht für Schäden an Hardware, Software oder Daten. Unberührt bleibt die Haftung, die gesetzlich nicht ausgeschlossen werden kann.</p>
+          <p>Soweit gesetzlich zulässig, übernehmen Project Orbit und das Project-Orbit-Team keine Verantwortung und keine Haftung für Schäden, die durch das Herunterladen, die Installation oder die Nutzung der experimentellen Ausgabe entstehen, insbesondere nicht für Schäden an Hardware, Software oder Daten. Unberührt bleibt die Haftung, die gesetzlich nicht ausgeschlossen werden kann.</p>
           <h4>6. Warnungen in der App</h4>
           <p>Auch das Setup und die App selbst fragen diese Bestätigung ab: Das Setup verlangt ein Häkchen, die App zeigt die Warnung bei jedem Start, und der Lüfter-Tab warnt beim ersten Öffnen noch einmal gesondert.</p>
         </div>
 
         <label class="exp-check"><input type="checkbox" id="exp-read"> Ich habe die Warnung und die Nutzungsbedingungen vollständig gelesen und verstanden.</label>
-        <label class="exp-check"><input type="checkbox" id="exp-risk"> Ich nutze die experimentelle Ausgabe auf eigene Gefahr und mache BossiPixel nicht für Schäden an meinem System, meiner Hardware oder meinen Daten verantwortlich.</label>
+        <label class="exp-check"><input type="checkbox" id="exp-risk"> Ich nutze die experimentelle Ausgabe auf eigene Gefahr und mache Project Orbit nicht für Schäden an meinem System, meiner Hardware oder meinen Daten verantwortlich.</label>
 
         <div class="exp-actions">
           <button type="submit" class="btn btn-ghost" value="cancel">Abbrechen</button>
           <a class="btn exp-download is-locked" id="exp-download" aria-disabled="true" role="button" tabindex="-1">Erst beide Punkte bestätigen</a>
         </div>
-        <p class="small exp-meta">BossiPixel-Experimentell-Setup.exe · Version 0.5.0 · 8,0 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
-        <p class="small hash exp-meta">SHA-256: <code>2C571A720F12946D2E82FAF3134625A327A590C6851B6E1A22F6348F8C179198</code></p>
+        <p class="small exp-meta">ProjectOrbit-Experimentell-Setup.exe · Version 0.7.0 · 8,0 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
+        <p class="small hash exp-meta">SHA-256: <code>076265761AF79607348F857F9401E6B1B48FEA28C71672A550274F10DC384681</code></p>
       </form>
     </dialog>
   </main>
 
   <footer class="footer">
-    <p><strong>BossiPixel</strong> · Version 0.5.0</p>
-    <p class="small">BossiPixel ist eine unabhängige App und steht in keiner Verbindung zu Apple Inc. „Dynamic Island“ ist eine Marke von Apple Inc.</p>
+    <p><strong>Project Orbit</strong> · Version 0.7.0</p>
+    <p class="small">Project Orbit ist eine unabhängige App und steht in keiner Verbindung zu Apple Inc. „Dynamic Island“ ist eine Marke von Apple Inc.</p>
+    <p class="credits"><span>Founder &amp; Dev <strong>6Bitez</strong></span><span>Co-Founder &amp; Dev <strong>TekkMcs</strong></span></p>
   </footer>
 
   <script src="script.js"></script>

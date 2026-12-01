@@ -103,7 +103,7 @@
   const expRead = document.getElementById("exp-read");
   const expRisk = document.getElementById("exp-risk");
   const expDownload = document.getElementById("exp-download");
-  const EXP_FILE = "downloads/BossiPixel-Experimentell-Setup.exe";
+  const EXP_FILE = "downloads/ProjectOrbit-Experimentell-Setup.exe";
 
   function updateExpDownload() {
     const ok = expRead.checked && expRisk.checked;
@@ -230,7 +230,7 @@
 
   /* ==========================================================
      Stile der App: Designs, Form, Deckkraft, Rand, Song-Leiste, Schnee
-     Werte aus BossiPixel (ThemeService, IslandWindow, WaveBar, SnowLayer)
+     Werte aus der App (ThemeService, IslandWindow, WaveBar, SnowLayer)
      ========================================================== */
   const THEMES = {
     Black: [0x0a0a0c, 0x000000],
@@ -238,7 +238,7 @@
     Lavender: [0x5b5377, 0x34304a],
     Sage: [0x4c6259, 0x2a3833],
   };
-  const STORE_KEY = "bossipixel-style";
+  const STORE_KEY = "orbit-style";
   const style = { theme: "Black", custom: "#5b5377", shape: "floating", wave: "bars", opacity: 75, snow: true, rim: true };
   try {
     Object.assign(style, JSON.parse(localStorage.getItem(STORE_KEY) || "{}"));
