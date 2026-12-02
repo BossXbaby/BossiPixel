@@ -103,7 +103,7 @@
   const expRead = document.getElementById("exp-read");
   const expRisk = document.getElementById("exp-risk");
   const expDownload = document.getElementById("exp-download");
-  const EXP_FILE = "downloads/ProjectOrbit-Experimentell-Setup.exe";
+  const EXP_FILE = "https://github.com/BossXbaby/ProjectOrbit/releases/latest/download/ProjectOrbit-Experimentell-Setup.exe";
 
   function updateExpDownload() {
     const ok = expRead.checked && expRisk.checked;
@@ -143,6 +143,108 @@
     expDialog.addEventListener("click", (e) => {
       if (e.target === expDialog) expDialog.close(); // Klick auf den abgedunkelten Hintergrund
     });
+  }
+
+  /* ---------- Download-Zähler (echte Zahl aus GitHub Releases) ---------- */
+  const DL_MIN = 50; // erst ab dieser Zahl einblenden
+  const dlCount = document.getElementById("dl-count");
+  const fmt = new Intl.NumberFormat("de-DE");
+
+  function showDownloads(n) {
+    if (!dlCount || !(n >= DL_MIN)) return;
+    dlCount.textContent = "⬇ " + fmt.format(n) + " Downloads";
+    dlCount.hidden = false;
+  }
+
+  if (dlCount) {
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem("orbit-dl") || "null"); } catch (e) { /* kein Speicher */ }
+    if (cached && Date.now() - cached.t < 10 * 60 * 1000) {
+      showDownloads(cached.n);
+    } else {
+      fetch("https://api.github.com/repos/BossXbaby/ProjectOrbit/releases?per_page=100")
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((releases) => {
+          const n = releases.reduce((sum, rel) => sum + rel.assets
+            .filter((a) => /\.exe$/i.test(a.name))
+            .reduce((s, a) => s + a.download_count, 0), 0);
+          try { sessionStorage.setItem("orbit-dl", JSON.stringify({ n, t: Date.now() })); } catch (e) { /* egal */ }
+          showDownloads(n);
+        })
+        .catch(() => { /* ohne Zahl weiter */ });
+    }
+  }
+
+  /* ---------- Sterne-Bewertung (Cloudflare Worker) ---------- */
+  const rating = document.getElementById("rating");
+  const ratingApi = rating ? (rating.dataset.api || "").replace(/\/$/, "") : "";
+  if (rating && ratingApi) {
+    const stars = [...rating.querySelectorAll(".star")];
+    const ratingText = document.getElementById("rating-text");
+    const ratingNote = document.getElementById("rating-note");
+    let state = { count: 0, average: 0, mine: 0 };
+    let busy = false;
+
+    function paint(value) {
+      stars.forEach((s, i) => {
+        const fill = Math.max(0, Math.min(1, value - i)); // halbe Sterne beim Durchschnitt
+        s.style.setProperty("--fill", (fill * 100) + "%");
+      });
+    }
+
+    function render() {
+      paint(state.mine || state.average);
+      stars.forEach((s) => {
+        const on = Number(s.dataset.v) === state.mine;
+        s.setAttribute("aria-checked", String(on));
+        s.tabIndex = on || (!state.mine && s.dataset.v === "1") ? 0 : -1;
+      });
+      const avg = state.average.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      let text = state.count
+        ? avg + " von 5 · " + fmt.format(state.count) + (state.count === 1 ? " Bewertung" : " Bewertungen")
+        : "Noch keine Bewertungen";
+      if (state.mine) text += " · deine: " + state.mine + "★";
+      ratingText.textContent = text;
+    }
+
+    function vote(v) {
+      if (busy) return;
+      busy = true;
+      rating.classList.add("is-busy");
+      fetch(ratingApi + "/rating", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stars: v }),
+      })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((data) => { state = data; render(); })
+        .catch(() => { ratingText.textContent = "Bewertung gerade nicht möglich. Bitte später noch einmal versuchen."; })
+        .finally(() => { busy = false; rating.classList.remove("is-busy"); });
+    }
+
+    stars.forEach((s, i) => {
+      s.addEventListener("mouseenter", () => paint(i + 1));
+      s.addEventListener("focus", () => paint(i + 1));
+      s.addEventListener("click", () => vote(i + 1));
+      s.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        stars[Math.max(0, Math.min(4, i + d))].focus();
+      });
+    });
+    rating.addEventListener("mouseleave", render);
+    rating.addEventListener("focusout", (e) => { if (!rating.contains(e.relatedTarget)) render(); });
+
+    fetch(ratingApi + "/rating")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        state = data;
+        render();
+        rating.hidden = false;
+        ratingNote.hidden = false;
+      })
+      .catch(() => { /* Dienst nicht erreichbar: Sterne bleiben ausgeblendet */ });
   }
 
   /* ---------- Insel-Demo ---------- */

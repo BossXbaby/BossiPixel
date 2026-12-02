@@ -64,7 +64,7 @@
 
     <section class="legal-card" aria-labelledby="website">
       <h2 id="website">2. Website</h2>
-      <p>Die Website hat keine Benutzerkonten, keine Kontaktformulare, keine Werbung und keine Analyse- oder Tracking-Werkzeuge. Sie setzt keine Cookies. Das haben wir im Quellcode der Website geprüft.</p>
+      <p>Die Website hat keine Benutzerkonten, keine Kontaktformulare, keine Werbung und keine Analyse- oder Tracking-Werkzeuge. Sie setzt keine Cookies. Das haben wir im Quellcode der Website geprüft. Für den Download-Zähler und die Sterne-Bewertung im Download-Bereich verbindet sich dein Browser mit GitHub und Cloudflare (siehe 2.6 und 2.7).</p>
 
       <h3>2.1 Hosting über GitHub Pages</h3>
       <p>Die Website und die Download-Dateien liegen bei <strong>GitHub Pages</strong>, einem Dienst von GitHub, Inc. (San Francisco, USA) und GitHub B.V. (Amsterdam, Niederlande), Tochterunternehmen der Microsoft Corporation. Wenn du die Website aufrufst, verarbeitet GitHub technisch notwendige Daten, insbesondere deine <strong>IP-Adresse</strong>, Datum und Uhrzeit, die aufgerufene Adresse, den Browser-Typ (User-Agent) und die übertragene Datenmenge. Laut GitHub wird die IP-Adresse von Besuchern einer GitHub-Pages-Seite aus Sicherheitsgründen protokolliert und gespeichert. Wir selbst haben keinen Zugriff auf diese Logs.</p>
@@ -78,17 +78,32 @@
       <p>Mehr dazu im <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzhinweis von GitHub</a>.</p>
 
       <h3>2.2 Downloads</h3>
-      <p>Die Installer werden ebenfalls über GitHub Pages ausgeliefert. Dabei fallen dieselben Daten wie in 2.1 an. Wir zählen keine Downloads und erfahren nicht, wer etwas herunterlädt.</p>
+      <p>Die Installer liegen als <strong>GitHub Release</strong> im Repository von Project Orbit und werden von GitHub ausgeliefert. Dabei fallen dieselben Daten wie in 2.1 an. GitHub zählt, wie oft jede Datei heruntergeladen wurde, und zeigt diese Gesamtzahl öffentlich an. Wir sehen nur diese Zahl und erfahren nicht, wer etwas herunterlädt.</p>
 
       <h3>2.3 Links zu anderen Diensten</h3>
       <p>Die Website verlinkt auf Discord, Spotify, Microsoft und PawnIO. Erst wenn du einen solchen Link anklickst, wird eine Verbindung zum jeweiligen Anbieter aufgebaut, der dann nach seinen eigenen Datenschutzregeln handelt. Der Discord-Server ist ein normaler Link; auf dieser Website ist kein Discord-Inhalt eingebettet.</p>
 
       <h3>2.4 Schriftarten</h3>
-      <p>Die Schriften „Inter“ und „Instrument Serif“ liegen zusammen mit der Website bei GitHub Pages und werden von dort geladen. Es gibt keine Verbindung zu Google oder anderen Schrift-Anbietern. Die Website lädt überhaupt keine Inhalte von fremden Servern.</p>
+      <p>Die Schriften „Inter“ und „Instrument Serif“ liegen zusammen mit der Website bei GitHub Pages und werden von dort geladen. Es gibt keine Verbindung zu Google oder anderen Schrift-Anbietern.</p>
 
       <h3>2.5 Gespeicherte Stil-Auswahl</h3>
       <p>Im Bereich „Stell dir deine Insel zusammen“ merkt sich die Website deine gewählten Einstellungen (Design, Farbe, Form, Song-Leiste, Deckkraft, Schnee, Rand) im Speicher deines Browsers (<code>localStorage</code>, Eintrag <code>orbit-style</code>). Diese Daten bleiben auf deinem Gerät und werden nicht an uns oder Dritte übertragen. Du kannst sie löschen, indem du die Website-Daten in deinem Browser löschst.</p>
       <p><mark class="ph">[Rechtlich prüfen: ob dieses Speichern nach § 25 Abs. 2 Nr. 2 TDDDG ohne Einwilligung zulässig ist, weil du die Einstellung selbst vornimmst]</mark></p>
+
+      <h3>2.6 Download-Zähler</h3>
+      <p>Wenn du die Startseite öffnest, fragt dein Browser bei der Programmierschnittstelle von GitHub (<code>api.github.com</code>) ab, wie oft die Installer insgesamt heruntergeladen wurden. Dabei erhält GitHub deine <strong>IP-Adresse</strong>, den User-Agent und die Startseite als Herkunft. Das Ergebnis merkt sich dein Browser für 10 Minuten im <code>sessionStorage</code> (Eintrag <code>orbit-dl</code>), damit nicht bei jedem Aufruf neu gefragt wird. Empfänger, Drittland und Rechtsgrundlage wie in 2.1.</p>
+
+      <h3 id="bewertung">2.7 Sterne-Bewertung</h3>
+      <p>Die Sterne-Bewertung läuft über einen kleinen Dienst bei <strong>Cloudflare</strong> (Cloudflare, Inc., San Francisco, USA). Beim Öffnen der Startseite lädt dein Browser von dort den aktuellen Durchschnitt. Wenn du auf die Sterne klickst, wird deine Bewertung (1 bis 5) gespeichert.</p>
+      <p>Damit jeder Internetanschluss nur eine Stimme hat, bildet der Dienst aus deiner <strong>IP-Adresse</strong> und einem geheimen Zufallswert einen gekürzten Hashwert. Gespeichert werden nur dieser Hashwert und deine Sternzahl, nicht die IP-Adresse selbst. Bewertest du erneut, ersetzt die neue Stimme die alte. Wir prüfen nicht, ob eine Bewertung von jemandem stammt, der Project Orbit tatsächlich nutzt.</p>
+      <dl>
+        <dt>Zweck</dt><dd>Anzeige und Abgabe von Bewertungen, Schutz vor Mehrfachabstimmung</dd>
+        <dt>Rechtsgrundlage</dt><dd><mark class="ph">[Vorschlag, rechtlich prüfen: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an einer Bewertungsfunktion ohne Mehrfachabstimmung]</mark></dd>
+        <dt>Empfänger</dt><dd>Cloudflare, Inc. als Auftragsverarbeiter <mark class="ph">[Prüfen: Cloudflare-Auftragsverarbeitungsvertrag (DPA) im Konto akzeptiert]</mark></dd>
+        <dt>Drittland</dt><dd>USA. Cloudflare gibt an, am EU-U.S. Data Privacy Framework teilzunehmen (Art. 45 DSGVO).</dd>
+        <dt>Speicherdauer</dt><dd>Hashwert und Sternzahl, bis die Bewertungsfunktion eingestellt wird oder du die Löschung verlangst. Cloudflare verarbeitet beim Abruf zusätzlich technische Verbindungsdaten nach eigenen Regeln.</dd>
+      </dl>
+      <p>Mehr dazu in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
     </section>
 
     <section class="legal-card" aria-labelledby="app">

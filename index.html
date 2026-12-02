@@ -732,8 +732,22 @@
         <h2>Hol dir die Insel <em>auf deinen PC.</em></h2>
         <p>Die Standard-Ausgabe: alle Funktionen, keine Einrichtung, kein Spotify Premium nötig.</p>
         <div class="hero-actions">
-          <a class="btn btn-light" href="downloads/ProjectOrbit-Standard-Setup.exe" download>⬇ Project Orbit herunterladen</a>
+          <a class="btn btn-light" href="https://github.com/BossXbaby/ProjectOrbit/releases/latest/download/ProjectOrbit-Standard-Setup.exe">⬇ Project Orbit herunterladen</a>
         </div>
+        <div class="dl-stats" id="dl-stats">
+          <div class="rating" id="rating" data-api="" hidden>
+            <div class="stars" id="rating-stars" role="radiogroup" aria-label="Project Orbit bewerten">
+              <button type="button" class="star" data-v="1" role="radio" aria-checked="false" aria-label="1 Stern">★</button>
+              <button type="button" class="star" data-v="2" role="radio" aria-checked="false" aria-label="2 Sterne">★</button>
+              <button type="button" class="star" data-v="3" role="radio" aria-checked="false" aria-label="3 Sterne">★</button>
+              <button type="button" class="star" data-v="4" role="radio" aria-checked="false" aria-label="4 Sterne">★</button>
+              <button type="button" class="star" data-v="5" role="radio" aria-checked="false" aria-label="5 Sterne">★</button>
+            </div>
+            <span class="rating-text" id="rating-text" aria-live="polite"></span>
+          </div>
+          <span class="dl-count" id="dl-count" hidden></span>
+        </div>
+        <p class="small rating-note" id="rating-note" hidden>Klick auf die Sterne, um zu bewerten. Pro Internetanschluss zählt eine Stimme; eine neue Abgabe ersetzt sie. Wir prüfen nicht, ob eine Bewertung von jemandem stammt, der Project Orbit tatsächlich nutzt. <a href="datenschutz.html#bewertung">Datenschutz</a></p>
         <p class="small">Version 0.8.0 · 6,6 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
         <p class="small">Fehlt auf deinem PC die .NET Desktop Runtime 10, lädt das Setup sie einmalig von Microsoft nach (ca. 60 MB, fragt dann nach Adminrechten).</p>
         <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
