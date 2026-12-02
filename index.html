@@ -44,7 +44,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.7.5</p>
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.8.0</p>
       <h1 class="reveal">
         Deine obere Kante.<br>
         <em>Jetzt kann sie alles.</em>
@@ -295,10 +295,10 @@
         <div>
           <p class="kicker">Privatsphäre</p>
           <h2>Kein Konto, kein Tracking, <em>keine Werbung.</em></h2>
-          <p>Deine Einstellungen, Aufnahmen und der Clipboard-Verlauf liegen lokal auf deinem PC, in <code>%LOCALAPPDATA%\Project Orbit</code> und deinen Ordnern für Musik, Bilder und Videos. Uns erreichen diese Daten nicht. Einige Funktionen verbinden sich aber mit Diensten Dritter: Spotify (experimentell), Songtexte, Wetter und der Zeitabgleich mit der PTB. Was dabei übertragen wird, steht in der <a href="datenschutz.html#app">Datenschutzerklärung</a>.</p>
+          <p>Deine Einstellungen, Aufnahmen und der Clipboard-Verlauf liegen lokal auf deinem PC, in <code>%LOCALAPPDATA%\Project Orbit</code> und deinen Ordnern für Musik, Bilder und Videos. Uns erreichen diese Daten nicht. Einige Funktionen verbinden sich aber mit Diensten Dritter: Spotify (experimentell), Songtexte, Wetter, der Zeitabgleich mit der PTB, der YouTube-Download und das optionale Laden von ffmpeg. Was dabei übertragen wird, steht in der <a href="datenschutz.html#app">Datenschutzerklärung</a>.</p>
         </div>
         <ul class="checks">
-          <li>Keine Telemetrie, keine Absturzberichte, keine Werbung (geprüft im Quellcode von 0.7.5)</li>
+          <li>Keine Telemetrie, keine Absturzberichte, keine Werbung (geprüft im Quellcode von 0.8.0)</li>
           <li>Passwortmanager-Inhalte landen nicht im Clipboard-Verlauf; angepinnte Einträge werden unverschlüsselt gespeichert</li>
           <li>Das Spotify-Token wird mit Windows-Verschlüsselung gespeichert</li>
           <li>Songtexte kommen nur, wenn du sie einschaltest (von lrclib.net)</li>
@@ -478,7 +478,25 @@
 
       <div class="changelog reveal">
         <details open>
-          <summary><span class="ver">0.7.5</span><span class="date">01.12.2026</span><span class="tag-new">Aktuell</span></summary>
+          <summary><span class="ver">0.8.0</span><span class="date">02.12.2026</span><span class="tag-new">Aktuell</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li>Neu: <strong>Werkzeuge im eigenen Fenster</strong> (neues Icon in der Insel, Stil wie die Einstellungen).
+                <ul>
+                  <li><strong>Umwandeln:</strong> Bilder, Audio und Video per Ziehen oder Klick, auch mehrere Dateien auf einmal. Ohne Zusatz: PNG, JPG, BMP, GIF, TIFF, JXR sowie MP3, WAV, M4A, WMA (auch Ton aus Videos). Mit ffmpeg (ein Klick, optional): zusätzlich WEBP, ICO, FLAC, OGG, OPUS, AIFF und Video als MP4, MKV, WEBM, MOV, AVI und animiertes GIF.</li>
+                  <li><strong>YouTube-Download:</strong> MP4 in bester Qualität oder nur der Ton (MP3, M4A, WAV, FLAC, OPUS), mit Fortschritt und Abbrechen. Bitte nur Videos laden, für die du die Rechte hast.</li>
+                </ul>
+              </li>
+              <li>Neu: <strong>Aufklapplisten und Fortschrittsbalken im Insel-Stil</strong> (abgerundet, dunkles Menü, weicher Hover).</li>
+              <li>Lizenzhinweise um YoutubeExplode und einen Hinweis zu ffmpeg ergänzt.</li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.7.5</span><span class="date">01.12.2026</span></summary>
           <div class="cl-body">
             <h4>Beide Ausgaben</h4>
             <ul>
@@ -493,8 +511,13 @@
               <li>Neu: <strong>Regler ziehen weiter</strong>, solange die linke Maustaste gedrückt ist, auch wenn die Maus vom Regler abrutscht.</li>
               <li>Die <strong>minimierte Pille</strong> trägt die Farben der Insel statt Schwarz.</li>
               <li><strong>Rec-Tab:</strong> Ton und Bildschirm jetzt oben und unten statt links und rechts (mehr Platz für beide).</li>
+              <li>Neu: <strong>Atomzeit-Abgleich abschaltbar</strong> (⚙ → Verhalten). Aus = keine Verbindung zur PTB (ptb.de), die Uhr zeigt dann die PC-Uhr.</li>
+              <li><strong>Lizenzhinweise:</strong> Die Hinweise zu mitgelieferten Bibliotheken (<code>THIRD-PARTY-NOTICES.txt</code>) werden mit installiert und liegen im Programmordner.</li>
             </ul>
-            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+            <h4>Nur Experimentell</h4>
+            <ul>
+              <li>Überarbeitete Warnungen beim Installieren, bei jedem Start und im Lüfter-Tab: klarer, dass man Einstellungen selbst und auf eigenes Risiko vornimmt; die Haftung richtet sich nach den gesetzlichen Vorschriften und den <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>.</li>
+            </ul>
           </div>
         </details>
 
@@ -711,20 +734,20 @@
         <div class="hero-actions">
           <a class="btn btn-light" href="downloads/ProjectOrbit-Standard-Setup.exe" download>⬇ Project Orbit herunterladen</a>
         </div>
-        <p class="small">Version 0.7.5 · 6,4 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
+        <p class="small">Version 0.8.0 · 6,6 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
         <p class="small">Fehlt auf deinem PC die .NET Desktop Runtime 10, lädt das Setup sie einmalig von Microsoft nach (ca. 60 MB, fragt dann nach Adminrechten).</p>
         <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
-        <p class="small hash">SHA-256: <code>3AE30B941367B09431FECDEE4F5893E54B0086F7339EF370D72B22339CC9ACC0</code></p>
+        <p class="small hash">SHA-256: <code>2B13203C8B937429FA91D6CD2974E2B076A6BC885A64711E1DEF94361E97F26C</code></p>
 
         <details class="dl-details">
           <summary>Installation, Deinstallation und Sicherheit</summary>
           <dl>
-            <dt>Version</dt><dd>0.7.5 (Standard und Experimentell)</dd>
+            <dt>Version</dt><dd>0.8.0 (Standard und Experimentell)</dd>
             <dt>System</dt><dd>Windows 10 ab Version 2004 oder Windows 11, 64-Bit (x64)</dd>
             <dt>Voraussetzung</dt><dd>.NET Desktop Runtime 10. Fehlt sie, lädt das Setup sie von Microsoft herunter und installiert sie; dafür fragt Windows nach Adminrechten.</dd>
             <dt>Adminrechte</dt><dd>Project Orbit selbst installiert sich nur für deinen Benutzer, ohne Adminrechte. Nur in der experimentellen Ausgabe startet der Lüfter-Helfer mit Adminrechten, und zwar erst, wenn du im Lüfter-Tab auf „Verbinden“ klickst.</dd>
             <dt>Treiber</dt><dd>Das Setup installiert keine Treiber. Für die Lüftersteuerung der experimentellen Ausgabe installierst du den Treiber PawnIO bei Bedarf selbst von <a href="https://pawnio.eu" target="_blank" rel="noopener">pawnio.eu</a>.</dd>
-            <dt>Deinstallieren</dt><dd>Windows-Einstellungen → Apps → Installierte Apps → Project Orbit → Deinstallieren. Programmdateien, Verknüpfungen und Autostart werden entfernt. Deine Einstellungen in <code>%LOCALAPPDATA%\Project Orbit</code> sowie Aufnahmen, Screenshots und Videos bleiben erhalten und lassen sich von Hand löschen. Einen installierten PawnIO-Treiber entfernst du separat.</dd>
+            <dt>Deinstallieren</dt><dd>Windows-Einstellungen → Apps → Installierte Apps → Project Orbit → Deinstallieren. Programmdateien, Verknüpfungen, Autostart und ein von den Werkzeugen geladenes ffmpeg werden entfernt. Deine Einstellungen in <code>%LOCALAPPDATA%\Project Orbit</code> sowie Aufnahmen, Screenshots und Videos bleiben erhalten und lassen sich von Hand löschen. Einen installierten PawnIO-Treiber entfernst du separat.</dd>
             <dt>Signatur</dt><dd>Die Setup-Dateien sind <strong>nicht digital signiert</strong>. Windows kann deshalb nicht bestätigen, wer sie veröffentlicht hat.</dd>
             <dt>SHA-256 prüfen</dt><dd>In PowerShell: <code>Get-FileHash .\ProjectOrbit-Standard-Setup.exe -Algorithm SHA256</code>. Stimmt der Wert mit dem hier angegebenen überein, wurde die Datei beim Herunterladen nicht verändert. Der Prüfwert steht auf derselben Website wie die Datei; er bestätigt deshalb nicht unabhängig, wer sie veröffentlicht hat.</dd>
             <dt>Sicherheitslücke gefunden?</dt><dd>Bitte vertraulich melden: <a href="sicherheit.html">Sicherheit</a></dd>
@@ -778,8 +801,8 @@
           <button type="submit" class="btn btn-ghost" value="cancel">Abbrechen</button>
           <a class="btn exp-download is-locked" id="exp-download" aria-disabled="true" role="button" tabindex="-1">Erst beide Punkte bestätigen</a>
         </div>
-        <p class="small exp-meta">ProjectOrbit-Experimentell-Setup.exe · Version 0.7.5 · 8,0 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
-        <p class="small hash exp-meta">SHA-256: <code>843482845EE517C26E3CE7D78E91934BEB41D7DA57673BD8CE18B57D047D6A53</code></p>
+        <p class="small exp-meta">ProjectOrbit-Experimentell-Setup.exe · Version 0.8.0 · 8,1 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
+        <p class="small hash exp-meta">SHA-256: <code>D559EA745666404BD6FC7ECC6E27594D0D277210F921B985D921B453104A730B</code></p>
       </form>
     </dialog>
   </main>
@@ -794,8 +817,8 @@
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
-    <p><strong>Project Orbit</strong> · Version 0.7.5 · kostenlos</p>
-    <p class="small marks">Project Orbit ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple, Spotify, Discord oder Microsoft; es wird von diesen Unternehmen weder unterstützt noch empfohlen. „Dynamic Island“ ist eine Marke von Apple Inc., „Spotify“ eine Marke von Spotify AB, „Discord“ eine Marke von Discord Inc., „Windows“ eine Marke der Microsoft Corporation.</p>
+    <p><strong>Project Orbit</strong> · Version 0.8.0 · kostenlos</p>
+    <p class="small marks">Project Orbit ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple, Spotify, Discord, Google oder Microsoft; es wird von diesen Unternehmen weder unterstützt noch empfohlen. „Dynamic Island“ ist eine Marke von Apple Inc., „Spotify“ eine Marke von Spotify AB, „Discord“ eine Marke von Discord Inc., „YouTube“ eine Marke von Google LLC, „Windows“ eine Marke der Microsoft Corporation.</p>
     <p class="credits"><span>Founder &amp; Dev <strong>6Bitez</strong></span><span>Co-Founder &amp; Dev <strong>TekkMcs</strong></span></p>
   </footer>
 
