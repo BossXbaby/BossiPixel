@@ -95,13 +95,14 @@
 
       <h3 id="bewertung">2.7 Sterne-Bewertung</h3>
       <p>Die Sterne-Bewertung läuft über einen kleinen Dienst bei <strong>Cloudflare</strong> (Cloudflare, Inc., San Francisco, USA). Beim Öffnen der Startseite lädt dein Browser von dort den aktuellen Durchschnitt. Wenn du auf die Sterne klickst, wird deine Bewertung (1 bis 5) gespeichert.</p>
-      <p>Damit jeder Internetanschluss nur eine Stimme hat, bildet der Dienst aus deiner <strong>IP-Adresse</strong> und einem geheimen Zufallswert einen gekürzten Hashwert. Gespeichert werden nur dieser Hashwert und deine Sternzahl, nicht die IP-Adresse selbst. Bewertest du erneut, ersetzt die neue Stimme die alte. Wir prüfen nicht, ob eine Bewertung von jemandem stammt, der Project Orbit tatsächlich nutzt.</p>
+      <p>Bewerten kann nur, wer Project Orbit über diese Website heruntergeladen hat. Klickst du auf einen Download-Button, meldet dein Browser das deshalb zusätzlich an den Dienst bei Cloudflare. Der Download selbst kommt weiterhin direkt von GitHub.</p>
+      <p>Damit jeder Internetanschluss nur eine Stimme hat, bildet der Dienst aus deiner <strong>IP-Adresse</strong> und einem geheimen Zufallswert einen gekürzten Hashwert. Gespeichert werden nur dieser Hashwert, ob über diesen Anschluss ein Download geklickt wurde, und deine Sternzahl, nicht die IP-Adresse selbst. Bewertest du erneut, ersetzt die neue Stimme die alte. Wir prüfen nicht, ob eine Bewertung von jemandem stammt, der Project Orbit tatsächlich nutzt.</p>
       <dl>
-        <dt>Zweck</dt><dd>Anzeige und Abgabe von Bewertungen, Schutz vor Mehrfachabstimmung</dd>
+        <dt>Zweck</dt><dd>Anzeige und Abgabe von Bewertungen, Schutz vor Mehrfachabstimmung und vor Bewertungen ohne Download</dd>
         <dt>Rechtsgrundlage</dt><dd><mark class="ph">[Vorschlag, rechtlich prüfen: Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an einer Bewertungsfunktion ohne Mehrfachabstimmung]</mark></dd>
         <dt>Empfänger</dt><dd>Cloudflare, Inc. als Auftragsverarbeiter <mark class="ph">[Prüfen: Cloudflare-Auftragsverarbeitungsvertrag (DPA) im Konto akzeptiert]</mark></dd>
         <dt>Drittland</dt><dd>USA. Cloudflare gibt an, am EU-U.S. Data Privacy Framework teilzunehmen (Art. 45 DSGVO).</dd>
-        <dt>Speicherdauer</dt><dd>Hashwert und Sternzahl, bis die Bewertungsfunktion eingestellt wird oder du die Löschung verlangst. Cloudflare verarbeitet beim Abruf zusätzlich technische Verbindungsdaten nach eigenen Regeln.</dd>
+        <dt>Speicherdauer</dt><dd>Die Download-Markierung wird nach 365 Tagen automatisch gelöscht. Hashwert und Sternzahl bleiben, bis die Bewertungsfunktion eingestellt wird oder du die Löschung verlangst. Cloudflare verarbeitet beim Abruf zusätzlich technische Verbindungsdaten nach eigenen Regeln.</dd>
       </dl>
       <p>Mehr dazu in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzerklärung von Cloudflare</a>.</p>
     </section>

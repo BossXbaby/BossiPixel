@@ -182,8 +182,9 @@
     const stars = [...rating.querySelectorAll(".star")];
     const ratingText = document.getElementById("rating-text");
     const ratingNote = document.getElementById("rating-note");
-    let state = { count: 0, average: 0, mine: 0 };
+    let state = { count: 0, average: 0, mine: 0, canRate: false };
     let busy = false;
+    let notice = "";
 
     function paint(value) {
       stars.forEach((s, i) => {
@@ -194,7 +195,9 @@
 
     function render() {
       paint(state.mine || state.average);
+      rating.classList.toggle("is-locked", !state.canRate);
       stars.forEach((s) => {
+        s.setAttribute("aria-disabled", String(!state.canRate));
         const on = Number(s.dataset.v) === state.mine;
         s.setAttribute("aria-checked", String(on));
         s.tabIndex = on || (!state.mine && s.dataset.v === "1") ? 0 : -1;
@@ -204,10 +207,18 @@
         ? avg + " von 5 · " + fmt.format(state.count) + (state.count === 1 ? " Bewertung" : " Bewertungen")
         : "Noch keine Bewertungen";
       if (state.mine) text += " · deine: " + state.mine + "★";
-      ratingText.textContent = text;
+      ratingText.textContent = notice || text;
+    }
+
+    function say(msg) {
+      notice = msg;
+      render();
+      clearTimeout(say.t);
+      say.t = setTimeout(() => { notice = ""; render(); }, 6000);
     }
 
     function vote(v) {
+      if (!state.canRate) { say("Erst herunterladen, dann bewerten."); return; }
       if (busy) return;
       busy = true;
       rating.classList.add("is-busy");
@@ -216,15 +227,17 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ stars: v }),
       })
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then((data) => { state = data; render(); })
-        .catch(() => { ratingText.textContent = "Bewertung gerade nicht möglich. Bitte später noch einmal versuchen."; })
+        .then((r) => r.json().then((data) => (r.ok ? data : Promise.reject(data.error))))
+        .then((data) => { state = data; notice = ""; render(); })
+        .catch((err) => say(err === "download_required"
+          ? "Gerade erst heruntergeladen? Versuch es in einer Minute noch einmal."
+          : "Bewertung gerade nicht möglich. Bitte später noch einmal versuchen."))
         .finally(() => { busy = false; rating.classList.remove("is-busy"); });
     }
 
     stars.forEach((s, i) => {
-      s.addEventListener("mouseenter", () => paint(i + 1));
-      s.addEventListener("focus", () => paint(i + 1));
+      s.addEventListener("mouseenter", () => { if (state.canRate) paint(i + 1); });
+      s.addEventListener("focus", () => { if (state.canRate) paint(i + 1); });
       s.addEventListener("click", () => vote(i + 1));
       s.addEventListener("keydown", (e) => {
         const d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0;
@@ -235,6 +248,18 @@
     });
     rating.addEventListener("mouseleave", render);
     rating.addEventListener("focusout", (e) => { if (!rating.contains(e.relatedTarget)) render(); });
+
+    // Bewerten erst nach einem Download über diese Website
+    function markDownload() {
+      try { navigator.sendBeacon(ratingApi + "/downloaded"); } catch (e) { /* egal */ }
+      state.canRate = true;
+      render();
+    }
+    const dlStandard = document.getElementById("dl-standard");
+    if (dlStandard) dlStandard.addEventListener("click", markDownload);
+    if (expDownload) expDownload.addEventListener("click", () => {
+      if (!expDownload.classList.contains("is-locked")) markDownload();
+    });
 
     fetch(ratingApi + "/rating")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))

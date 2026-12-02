@@ -599,6 +599,8 @@ button.beta-link:hover { background: rgba(255, 176, 77, 0.12); }
 .star:hover { transform: scale(1.15); }
 .star:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 .rating.is-busy { opacity: 0.6; pointer-events: none; }
+.rating.is-locked .star { cursor: not-allowed; }
+.rating.is-locked .star:hover { transform: none; }
 .rating-text { white-space: nowrap; }
 .rating-note { max-width: 560px; margin-left: auto; margin-right: auto; }
 @media (max-width: 480px) {
