@@ -44,7 +44,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.8.0</p>
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.9.0</p>
       <h1 class="reveal">
         Deine obere Kante.<br>
         <em>Jetzt kann sie alles.</em>
@@ -54,6 +54,7 @@
         deines Bildschirms, die beim Drüberfahren aufklappt. Musik, Spotify, Clipboard, Erinnerungen,
         Dateiablage, Systemwerte und Aufnahme an einem Ort.
       </p>
+      <p class="motto reveal">Mit Project Orbit ist dein Windows <em>einzigartig!</em></p>
       <div class="hero-actions reveal">
         <a class="btn btn-primary" href="#download">Download</a>
         <a class="btn btn-ghost" href="#demo">Insel ausprobieren</a>
@@ -240,6 +241,28 @@
       </div>
     </section>
 
+    <!-- TASKLEISTE + REACTIVE -->
+    <section class="section">
+      <div class="grid two">
+        <article class="card tall reveal">
+          <p class="kicker">Orbit-Taskleiste <span class="tag-new">Neu</span></p>
+          <h3 class="h3-big">Deine Taskleiste, <em>im Stil der Insel.</em></h3>
+          <ul class="pills">
+            <li>Mini-Player</li><li>Wetter</li><li>Angeheftete Apps</li><li>Offene Fenster</li><li>CPU &amp; RAM</li><li>Akku</li><li>Lautstärke</li><li>Uhr</li>
+          </ul>
+          <p>Ersetzt auf Wunsch die Windows-Taskleiste: schwebend, als Dock oder über die ganze Breite, mit eigener Länge, Höhe, Ecken, Deckkraft und Farben. Jeder Baustein ist einzeln abschaltbar. Beim Beenden kommt die Windows-Taskleiste zurück.</p>
+        </article>
+        <article class="card tall reveal">
+          <p class="kicker">Reactive Orbit <span class="tag-new">Neu</span></p>
+          <h3 class="h3-big">Die Insel reagiert <em>auf deinen PC.</em></h3>
+          <ul class="pills">
+            <li>Leuchten im Takt</li><li>Pegel-Balken</li><li>Titelwechsel</li><li>Kopfhörer</li><li>Downloads</li><li>Akku</li><li>CPU-Last</li>
+          </ul>
+          <p>Leuchten und Meldungen passend zu dem, was gerade passiert, mit eigenen Farben und Tönen. Alles einzeln schaltbar, mit Vorschau-Knopf.</p>
+        </article>
+      </div>
+    </section>
+
     <!-- AUSGABEN -->
     <section class="section" id="ausgaben">
       <div class="section-head reveal">
@@ -298,7 +321,7 @@
           <p>Deine Einstellungen, Aufnahmen und der Clipboard-Verlauf liegen lokal auf deinem PC, in <code>%LOCALAPPDATA%\Project Orbit</code> und deinen Ordnern für Musik, Bilder und Videos. Uns erreichen diese Daten nicht. Einige Funktionen verbinden sich aber mit Diensten Dritter: Spotify (experimentell), Songtexte, Wetter, der Zeitabgleich mit der PTB, der YouTube-Download und das optionale Laden von ffmpeg. Was dabei übertragen wird, steht in der <a href="datenschutz.html#app">Datenschutzerklärung</a>.</p>
         </div>
         <ul class="checks">
-          <li>Keine Telemetrie, keine Absturzberichte, keine Werbung (geprüft im Quellcode von 0.8.0)</li>
+          <li>Keine Telemetrie, keine Absturzberichte, keine Werbung (geprüft im Quellcode von 0.9.0)</li>
           <li>Passwortmanager-Inhalte landen nicht im Clipboard-Verlauf; angepinnte Einträge werden unverschlüsselt gespeichert</li>
           <li>Das Spotify-Token wird mit Windows-Verschlüsselung gespeichert</li>
           <li>Songtexte kommen nur, wenn du sie einschaltest (von lrclib.net)</li>
@@ -478,7 +501,34 @@
 
       <div class="changelog reveal">
         <details open>
-          <summary><span class="ver">0.8.0</span><span class="date">02.12.2026</span><span class="tag-new">Aktuell</span></summary>
+          <summary><span class="ver">0.9.0</span><span class="date">02.12.2026</span><span class="tag-new">Aktuell</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <p>Alle bisher nur intern getesteten Funktionen sind jetzt freigegeben:</p>
+            <ul>
+              <li>Neu: <strong>Orbit-Taskleiste</strong> im Stil der Insel, ersetzt auf Wunsch die Windows-Taskleiste. Mini-Player, Wetter, angeheftete Apps und Ordner, offene Fenster, CPU/RAM/Akku, nächste Erinnerung, Netzwerk, Lautstärke, Uhr; Form, Länge, Höhe, Icons, Ecken, Deckkraft und Farben einzeln einstellbar.</li>
+              <li>Neu: <strong>Reactive Orbit:</strong> Leuchten im Takt, Pegel-Balken, Meldungen zu Titel, Wiedergabe, Akku, Audiogeräten, Downloads und CPU-Last, mit eigenen Farben und Tönen.</li>
+              <li>Neu: <strong>Einstellungs-Suche</strong> (Strg+F) und <strong>Seite zurücksetzen</strong> auf jeder Seite.</li>
+              <li>Neu: <strong>Kategorie „Animationen“</strong> mit allen Bewegungen an einem Ort; Bewegungs-Presets mit Vorschau, Tab-Übergänge, Meldungs-Animationen.</li>
+              <li>Neu: <strong>Sinus im Takt:</strong> Die Song-Leiste „Sinus“ reagiert live auf die Musik (Bass, Kick, 808).</li>
+              <li>Neu: Eckenradius, Schatten, dynamischer Hintergrund, Kompakt-Modus, Ausblenden bei Vollbild.</li>
+              <li>Neu: <strong>Profile</strong> (auch automatisch je Programm), <strong>eigene Tastenkürzel</strong>, <strong>Icon- und Sound-Pakete</strong>, <strong>Widget-Skins</strong>, Widgets beim Start wieder öffnen, <strong>Community-Widgets</strong>.</li>
+              <li>Behoben: Beim Aufklappen (auch „Elastisch“) blieb ein feiner heller Rand um die Insel stehen.</li>
+              <li><strong>Schneller:</strong> Im Leerlauf braucht die Insel etwa ein Drittel der Rechenzeit von vorher (gemessen ca. 21–30 % → ca. 6–9 % eines CPU-Kerns).
+                <ul>
+                  <li>Alle Animationen laufen im gemeinsamen Bild-Takt: weniger Neuzeichnen und flüssiger beim Aufklappen.</li>
+                  <li>Liquid Glass / Live-Blur pausiert während der Animation und rechnet nur, wenn sich hinter der Insel etwas ändert.</li>
+                  <li>Die SoundCloud-Erkennung durchsucht nicht mehr alle 3 Sekunden alle Browser-Tabs.</li>
+                  <li>Das Cover wird nur noch bei einem echten Bildwechsel neu verarbeitet, Leuchten und Pegel zeichnen nur bei sichtbaren Änderungen.</li>
+                </ul>
+              </li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.8.0</span><span class="date">02.12.2026</span></summary>
           <div class="cl-body">
             <h4>Beide Ausgaben</h4>
             <ul>
@@ -748,15 +798,15 @@
           <span class="dl-count" id="dl-count" hidden></span>
         </div>
         <p class="small rating-note" id="rating-note" hidden>Bewerten kann, wer Project Orbit über diese Seite heruntergeladen hat. Pro Internetanschluss zählt eine Stimme; eine neue Abgabe ersetzt sie. Ob jemand die App danach tatsächlich nutzt, prüfen wir nicht. <a href="datenschutz.html#bewertung">Datenschutz</a></p>
-        <p class="small">Version 0.8.0 · 6,6 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
+        <p class="small">Version 0.9.0 · 6,6 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
         <p class="small">Fehlt auf deinem PC die .NET Desktop Runtime 10, lädt das Setup sie einmalig von Microsoft nach (ca. 60 MB, fragt dann nach Adminrechten).</p>
         <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
-        <p class="small hash">SHA-256: <code>2B13203C8B937429FA91D6CD2974E2B076A6BC885A64711E1DEF94361E97F26C</code></p>
+        <p class="small hash">SHA-256: <code>88BAA847A0F23C37581B88F643DD37AFC3C359C7797936C0EF3BE68D07AE3AAD</code></p>
 
         <details class="dl-details">
           <summary>Installation, Deinstallation und Sicherheit</summary>
           <dl>
-            <dt>Version</dt><dd>0.8.0 (Standard und Experimentell)</dd>
+            <dt>Version</dt><dd>0.9.0 (Standard und Experimentell)</dd>
             <dt>System</dt><dd>Windows 10 ab Version 2004 oder Windows 11, 64-Bit (x64)</dd>
             <dt>Voraussetzung</dt><dd>.NET Desktop Runtime 10. Fehlt sie, lädt das Setup sie von Microsoft herunter und installiert sie; dafür fragt Windows nach Adminrechten.</dd>
             <dt>Adminrechte</dt><dd>Project Orbit selbst installiert sich nur für deinen Benutzer, ohne Adminrechte. Nur in der experimentellen Ausgabe startet der Lüfter-Helfer mit Adminrechten, und zwar erst, wenn du im Lüfter-Tab auf „Verbinden“ klickst.</dd>
@@ -815,8 +865,8 @@
           <button type="submit" class="btn btn-ghost" value="cancel">Abbrechen</button>
           <a class="btn exp-download is-locked" id="exp-download" aria-disabled="true" role="button" tabindex="-1">Erst beide Punkte bestätigen</a>
         </div>
-        <p class="small exp-meta">ProjectOrbit-Experimentell-Setup.exe · Version 0.8.0 · 8,1 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
-        <p class="small hash exp-meta">SHA-256: <code>D559EA745666404BD6FC7ECC6E27594D0D277210F921B985D921B453104A730B</code></p>
+        <p class="small exp-meta">ProjectOrbit-Experimentell-Setup.exe · Version 0.9.0 · 8,2 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
+        <p class="small hash exp-meta">SHA-256: <code>4D11AD581BBB505EFDA4443655B1C6B0B240D20874DC5C9C4419B6975B863594</code></p>
       </form>
     </dialog>
   </main>
@@ -831,7 +881,7 @@
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
-    <p><strong>Project Orbit</strong> · Version 0.8.0 · kostenlos</p>
+    <p><strong>Project Orbit</strong> · Version 0.9.0 · kostenlos</p>
     <p class="small marks">Project Orbit ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple, Spotify, Discord, Google oder Microsoft; es wird von diesen Unternehmen weder unterstützt noch empfohlen. „Dynamic Island“ ist eine Marke von Apple Inc., „Spotify“ eine Marke von Spotify AB, „Discord“ eine Marke von Discord Inc., „YouTube“ eine Marke von Google LLC, „Windows“ eine Marke der Microsoft Corporation.</p>
     <p class="credits"><span>Founder &amp; Dev <strong>6Bitez</strong></span><span>Co-Founder &amp; Dev <strong>TekkMcs</strong></span></p>
   </footer>
