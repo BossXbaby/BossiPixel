@@ -44,7 +44,7 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.9.2</p>
+      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span> Für Windows 10 &amp; 11 · Version 0.9.3</p>
       <h1 class="reveal">
         Deine obere Kante.<br>
         <em>Jetzt kann sie alles.</em>
@@ -263,6 +263,18 @@
       </div>
     </section>
 
+    <!-- ORBIT HORIZON -->
+    <section class="section">
+      <article class="card reveal">
+        <p class="kicker">Orbit Horizon <span class="tag-new">Neu</span></p>
+        <h3 class="h3-big">Live-Wallpaper, <em>direkt aus der Insel.</em></h3>
+        <ul class="pills">
+          <li>Sonnenglut</li><li>Nordlicht</li><li>Mitternachtsblau</li><li>Marsstaub</li><li>Goldene Finsternis</li><li>Eiskomet</li><li>Neon Puls</li>
+        </ul>
+        <p>Sieben animierte Weltraum-Wallpaper hinter den Desktop-Symbolen, mit eigenem Tab in der Insel. Ein Klick wechselt das Bild sofort. Pausiert von selbst bei Vollbild-Apps, verdecktem Desktop und im Akkubetrieb; beim Beenden kommt dein normales Hintergrundbild zurück.</p>
+      </article>
+    </section>
+
     <!-- AUSGABEN -->
     <section class="section" id="ausgaben">
       <div class="section-head reveal">
@@ -321,7 +333,7 @@
           <p>Deine Einstellungen, Aufnahmen und der Clipboard-Verlauf liegen lokal auf deinem PC, in <code>%LOCALAPPDATA%\Project Orbit</code> und deinen Ordnern für Musik, Bilder und Videos. Uns erreichen diese Daten nicht. Einige Funktionen verbinden sich aber mit Diensten Dritter: Spotify (experimentell), Songtexte, Wetter, Krypto- und Aktienkurse, eigene Web-Widgets, der Zeitabgleich mit der PTB, der YouTube-Download und das optionale Laden von ffmpeg. Was dabei übertragen wird, steht in der <a href="datenschutz.html#app">Datenschutzerklärung</a>.</p>
         </div>
         <ul class="checks">
-          <li>Keine Telemetrie, keine Absturzberichte, keine Werbung (geprüft im Quellcode von 0.9.2)</li>
+          <li>Keine Telemetrie, keine Absturzberichte, keine Werbung (geprüft im Quellcode von 0.9.3)</li>
           <li>Passwortmanager-Inhalte landen nicht im Clipboard-Verlauf; angepinnte Einträge werden unverschlüsselt gespeichert</li>
           <li>Das Spotify-Token wird mit Windows-Verschlüsselung gespeichert</li>
           <li>Songtexte kommen nur, wenn du sie einschaltest (von lrclib.net)</li>
@@ -501,7 +513,23 @@
 
       <div class="changelog reveal">
         <details open>
-          <summary><span class="ver">0.9.2</span><span class="date">03.12.2026</span><span class="tag-new">Aktuell</span></summary>
+          <summary><span class="ver">0.9.3</span><span class="date">04.12.2026</span><span class="tag-new">Aktuell</span></summary>
+          <div class="cl-body">
+            <h4>Beide Ausgaben</h4>
+            <ul>
+              <li>Neu: <strong>Orbit Horizon</strong> ist jetzt Teil von Project Orbit: Live-Wallpaper hinter den Desktop-Symbolen mit eigenem Tab in der Insel (Orbit-Icon). Sieben animierte Weltraum-Wallpaper (Sonnenglut, Nordlicht, Mitternachtsblau, Marsstaub, Goldene Finsternis, Eiskomet, Neon Puls) als Galerie mit Vorschaubildern; ein Klick wechselt das Bild sofort, ohne Neustart.</li>
+              <li>Neu: <strong>Einstellungen im Stil der Insel</strong> statt eines eigenen Fensters: Ein/Aus, Bildschirm wählen (einzeln oder gestreckt über alle), Größe und Position, Tempo, Bilder pro Sekunde, Qualität.</li>
+              <li><strong>Spart von selbst:</strong> Pause bei Vollbild-Apps und Spielen, wenn der Desktop verdeckt ist, und im Akkubetrieb.</li>
+              <li>„Mit Project Orbit starten“ auf Wunsch; beim Beenden der Insel kommt das normale Hintergrundbild zurück.</li>
+              <li>Läuft als eigener kleiner Prozess: Stürzt das Wallpaper ab, läuft die Insel weiter. Läuft noch das eigenständige Orbit Live Wallpaper, meldet der Tab das, statt doppelt zu zeichnen.</li>
+              <li>Behoben gegenüber dem eigenständigen Programm: kein ständiger Neustart mehr, wenn Windows beim Anlegen der Wallpaper-Fenster „Bildschirme geändert“ meldet. Neu gestartet wird nur, wenn sich die Monitore wirklich ändern.</li>
+            </ul>
+            <p class="cl-note">Nur Standard / nur Experimentell: keine eigenen Änderungen.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="ver">0.9.2</span><span class="date">03.12.2026</span></summary>
           <div class="cl-body">
             <h4>Beide Ausgaben</h4>
             <ul>
@@ -827,15 +855,15 @@
           <span class="dl-count" id="dl-count" hidden></span>
         </div>
         <p class="small rating-note" id="rating-note" hidden>Bewerten kann, wer Project Orbit über diese Seite heruntergeladen hat. Pro Internetanschluss zählt eine Stimme; eine neue Abgabe ersetzt sie. Ob jemand die App danach tatsächlich nutzt, prüfen wir nicht. <a href="datenschutz.html#bewertung">Datenschutz</a></p>
-        <p class="small">Version 0.9.2 · 6,6 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
+        <p class="small">Version 0.9.3 · 8,3 MB · Windows 10 (2004+) &amp; 11 · x64 · ohne Adminrechte · <a href="#changelog">Was ist neu?</a></p>
         <p class="small">Fehlt auf deinem PC die .NET Desktop Runtime 10, lädt das Setup sie einmalig von Microsoft nach (ca. 60 MB, fragt dann nach Adminrechten).</p>
         <p class="small">Das Setup ist nicht digital signiert. Windows SmartScreen kann deshalb warnen: „Weitere Informationen“ und dann „Trotzdem ausführen“ wählen.</p>
-        <p class="small hash">SHA-256: <code>9AB56179B07BD2FD4AD8AF58B3E798ED7EFB0041890D16C6620242D627501FAE</code></p>
+        <p class="small hash">SHA-256: <code>3D9BBEBE93F51057904F21031E6DCFC2C3133F89463085B3EFF2593D832C9818</code></p>
 
         <details class="dl-details">
           <summary>Installation, Deinstallation und Sicherheit</summary>
           <dl>
-            <dt>Version</dt><dd>0.9.2 (Standard und Experimentell)</dd>
+            <dt>Version</dt><dd>0.9.3 (Standard und Experimentell)</dd>
             <dt>System</dt><dd>Windows 10 ab Version 2004 oder Windows 11, 64-Bit (x64)</dd>
             <dt>Voraussetzung</dt><dd>.NET Desktop Runtime 10. Fehlt sie, lädt das Setup sie von Microsoft herunter und installiert sie; dafür fragt Windows nach Adminrechten.</dd>
             <dt>Adminrechte</dt><dd>Project Orbit selbst installiert sich nur für deinen Benutzer, ohne Adminrechte. Nur in der experimentellen Ausgabe startet der Lüfter-Helfer mit Adminrechten, und zwar erst, wenn du im Lüfter-Tab auf „Verbinden“ klickst.</dd>
@@ -894,8 +922,8 @@
           <button type="submit" class="btn btn-ghost" value="cancel">Abbrechen</button>
           <a class="btn exp-download is-locked" id="exp-download" aria-disabled="true" role="button" tabindex="-1">Erst beide Punkte bestätigen</a>
         </div>
-        <p class="small exp-meta">ProjectOrbit-Experimentell-Setup.exe · Version 0.9.2 · 8,2 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
-        <p class="small hash exp-meta">SHA-256: <code>40044D20C2D2AD1A38C35B81FCB8DD86D4AA7942A23EA7981B253309BA8553A9</code></p>
+        <p class="small exp-meta">ProjectOrbit-Experimentell-Setup.exe · Version 0.9.3 · 9,9 MB · ersetzt eine installierte Standard-Ausgabe, deine Einstellungen bleiben erhalten.</p>
+        <p class="small hash exp-meta">SHA-256: <code>2C61DB9179B6989CE6A8A2825092DD93B71ABB6E96D171B61600098ED9EECC20</code></p>
       </form>
     </dialog>
   </main>
@@ -910,7 +938,7 @@
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </nav>
-    <p><strong>Project Orbit</strong> · Version 0.9.2 · kostenlos</p>
+    <p><strong>Project Orbit</strong> · Version 0.9.3 · kostenlos</p>
     <p class="small marks">Project Orbit ist ein unabhängiges Projekt und steht in keiner Verbindung zu Apple, Spotify, Discord, Google oder Microsoft; es wird von diesen Unternehmen weder unterstützt noch empfohlen. „Dynamic Island“ ist eine Marke von Apple Inc., „Spotify“ eine Marke von Spotify AB, „Discord“ eine Marke von Discord Inc., „YouTube“ eine Marke von Google LLC, „Windows“ eine Marke der Microsoft Corporation.</p>
     <p class="credits"><span>Founder &amp; Dev <strong>6Bitez</strong></span><span>Co-Founder &amp; Dev <strong>TekkMcs</strong></span></p>
   </footer>
